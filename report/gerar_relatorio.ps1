@@ -132,6 +132,7 @@ try {
     . (Join-Path $PSScriptRoot 'conteudo_miguel_intro.ps1')
     . (Join-Path $PSScriptRoot 'conteudo_joao.ps1')
     . (Join-Path $PSScriptRoot 'conteudo_joao_resultados.ps1')
+    . (Join-Path $PSScriptRoot 'conteudo_margarida.ps1')
 
     # ---------------- Cover ----------------
     1..5 | ForEach-Object { Para '' }
