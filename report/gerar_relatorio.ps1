@@ -137,7 +137,7 @@ try {
 
     # ---------------- Cover ----------------
     1..5 | ForEach-Object { Para '' }
-    Para 'Volatility Interruptions and Crash Dynamics in Euronext Lisbon' $sNormal 1 20 $true
+    Para 'Volatility Interruptions, Herding and Crash Dynamics in Euronext Lisbon' $sNormal 1 20 $true
     Para '' ; Para ''
     Para 'Authors:' $sNormal 1 12 $true
     Para 'João Paulo Ferreira Ribeiro (up202303467)' $sNormal 1 12
