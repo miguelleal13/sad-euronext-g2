@@ -2255,7 +2255,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795893621202</Id>
 					<Name><![CDATA[text1]]></Name>
-					<X>28</X><Y>44</Y>
+					<X>28</X><Y>47</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2265,7 +2265,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-9739174</Color>
-					<Text><![CDATA[BCP share, Euronext Lisbon · agent-based simulation]]></Text>
+					<Text><![CDATA[BCP share, Euronext Lisbon · agent-based simulation · ]]></Text>
 					<Font>
 						<Name>Segoe UI</Name>
 						<Size>12</Size>
@@ -2276,7 +2276,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795893711589</Id>
 					<Name><![CDATA[text2]]></Name>
-					<X>561</X><Y>20</Y>
+					<X>517</X><Y>20</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2297,7 +2297,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795893761265</Id>
 					<Name><![CDATA[text3]]></Name>
-					<X>678</X><Y>20</Y>
+					<X>638</X><Y>20</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2318,7 +2318,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795893797292</Id>
 					<Name><![CDATA[text4]]></Name>
-					<X>782</X><Y>20</Y>
+					<X>742</X><Y>20</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2339,7 +2339,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795893830296</Id>
 					<Name><![CDATA[text5]]></Name>
-					<X>894</X><Y>20</Y>
+					<X>854</X><Y>20</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2349,7 +2349,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-9739174</Color>
-					<Text><![CDATA[Volume]]></Text>
+					<Text><![CDATA[Time in reservation]]></Text>
 					<Font>
 						<Name>Segoe UI</Name>
 						<Size>12</Size>
@@ -2360,7 +2360,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795894157366</Id>
 					<Name><![CDATA[text6]]></Name>
-					<X>561</X><Y>36</Y>
+					<X>517</X><Y>36</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2383,7 +2383,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795894358533</Id>
 					<Name><![CDATA[text7]]></Name>
-					<X>678</X><Y>36</Y>
+					<X>638</X><Y>36</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2405,7 +2405,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795894500805</Id>
 					<Name><![CDATA[text8]]></Name>
-					<X>894</X><Y>36</Y>
+					<X>854</X><Y>36</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2416,7 +2416,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Rotation>0.0</Rotation>
 					<Color>-14736600</Color>
 					<Text><![CDATA[text]]></Text>
-					<TextCode><![CDATA[String.format(java.util.Locale.US, "%,d", stock.volume)]]></TextCode>
+					<TextCode><![CDATA[String.format("%.0f min", timeHalted)]]></TextCode>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>17</Size>
@@ -2427,7 +2427,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Text>
 					<Id>1795894572586</Id>
 					<Name><![CDATA[text9]]></Name>
-					<X>782</X><Y>36</Y>
+					<X>742</X><Y>36</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2449,7 +2449,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Line>
 					<Id>1795894651632</Id>
 					<Name><![CDATA[line]]></Name>
-					<X>662</X><Y>20</Y>
+					<X>622</X><Y>20</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2473,7 +2473,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Line>
 					<Id>1795894730272</Id>
 					<Name><![CDATA[line1]]></Name>
-					<X>766</X><Y>20</Y>
+					<X>726</X><Y>20</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2497,7 +2497,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 				<Line>
 					<Id>1795894787402</Id>
 					<Name><![CDATA[line2]]></Name>
-					<X>878</X><Y>20</Y>
+					<X>838</X><Y>20</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2694,6 +2694,26 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<DrawLine>true</DrawLine>
 					<Interpolation>LINEAR</Interpolation>
 					<DatasetExpression>  
+						<Title><![CDATA[Static collar]]></Title>
+					<Id>1796038883803</Id>
+					<Expression><![CDATA[dataset2]]></Expression>
+					<Color>-2567737</Color>
+					<Expression2><![CDATA[collarsActive ? stock.refPrice * (1 + staticThreshold) : stock.lastPrice]]></Expression2>
+					<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>0.5</LineWidth>
+					</DatasetExpression>
+					<DatasetExpression>  
+						<Title><![CDATA[Static collar (low)]]></Title>
+					<Id>1796038990772</Id>
+					<Expression><![CDATA[dataset3]]></Expression>
+					<Color>-2567737</Color>
+					<Expression2><![CDATA[collarsActive ? stock.refPrice * (1 - staticThreshold) : stock.lastPrice]]></Expression2>
+					<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>0.5</LineWidth>
+					</DatasetExpression>
+					<DatasetExpression>  
 						<Title><![CDATA[Price]]></Title>
 					<Id>1795899130468</Id>
 					<Expression><![CDATA[dataset]]></Expression>
@@ -2773,7 +2793,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-14736600</Color>
-					<Text><![CDATA[Price]]></Text>
+					<Text><![CDATA[Price  · ]]></Text>
 					<Font>
 						<Name>Segoe UI</Name>
 						<Size>11</Size>
@@ -2794,7 +2814,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-7590631</Color>
-					<Text><![CDATA[Fundamental value]]></Text>
+					<Text><![CDATA[Fundamental value  · ]]></Text>
 					<Font>
 						<Name>Segoe UI</Name>
 						<Size>11</Size>
@@ -3482,6 +3502,49 @@ news.statechart.receiveMessage(msg);]]></Body>
 						<Title><![CDATA[Title]]></Title>
 					</HistogramDataExpression>
     			</Histogram>
+				<Text>
+					<Id>1796038584867</Id>
+					<Name><![CDATA[text33]]></Name>
+					<X>315</X><Y>47</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-14736600</Color>
+					<Text><![CDATA[]]></Text>
+					<TextCode><![CDATA["Day " + (int)(time() / 510 + 1)]]></TextCode>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>12</Size>
+						<Style>1</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+				<Text>
+					<Id>1796039158483</Id>
+					<Name><![CDATA[text34]]></Name>
+					<X>215</X><Y>360</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-4607578</Color>
+					<Text><![CDATA[Static collar]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>11</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
 			</Presentation>
 
 				</Level>
