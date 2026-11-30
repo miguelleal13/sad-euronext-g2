@@ -163,17 +163,18 @@ try {
     $sel.InsertBreak(7)
     Para 'Contents' $sNormal 0 16 $true
     $tocRange = $sel.Range
-    $doc.TablesOfContents.Add($tocRange, $true, 1, 3) | Out-Null
+    # TOC fields written directly so that \h makes every entry a clickable link (Ctrl+click) to its section
+    $doc.Fields.Add($tocRange, -1, 'TOC \o "1-3" \h \z \u', $false) | Out-Null
     $sel.EndKey(6) | Out-Null
     $sel.TypeParagraph()
     $sel.InsertBreak(7)
     Para 'List of Figures' $sNormal 0 16 $true
-    $doc.TablesOfFigures.Add($sel.Range, 'Figure', $true) | Out-Null
+    $doc.Fields.Add($sel.Range, -1, 'TOC \h \z \c "Figure"', $false) | Out-Null
     $sel.EndKey(6) | Out-Null
     $sel.TypeParagraph()
     $sel.InsertBreak(7)
     Para 'List of Tables' $sNormal 0 16 $true
-    $doc.TablesOfFigures.Add($sel.Range, 'Table', $true) | Out-Null
+    $doc.Fields.Add($sel.Range, -1, 'TOC \h \z \c "Table"', $false) | Out-Null
     $sel.EndKey(6) | Out-Null
     $sel.TypeParagraph()
 
@@ -258,8 +259,8 @@ try {
 
     $doc.Fields.Update() | Out-Null
     $doc.Fields.Update() | Out-Null
-    $doc.TablesOfContents.Item(1).Update()
-    foreach ($tof in $doc.TablesOfFigures) { $tof.Update() }
+    try { foreach ($t in $doc.TablesOfContents) { $t.Update() } } catch { }
+    try { foreach ($tof in $doc.TablesOfFigures) { $tof.Update() } } catch { }
     $doc.SaveAs2($OutPath, 16)                       # .docx
     $pdf = [System.IO.Path]::ChangeExtension($OutPath, '.pdf')
     $doc.SaveAs2($pdf, 17)                           # PDF copy for checking
