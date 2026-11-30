@@ -292,7 +292,7 @@ $content['Validation'] = {
 }
 
 $content['APPENDIX D: Calibration Log'] = {
-    Body 'Each round used 10 replications of 250 trading days of the baseline scenario. Statistics are means over the replications (median kurtosis in brackets); the targets are those of {T:facts}.'
+    Body 'Each round used 10 replications of the baseline scenario: 250 trading days with random news in rounds 0 to 8b, and the 509 real trading days of 2023–2024 with the real information shocks from round 9 onwards. Statistics are means over the replications (median kurtosis in brackets); the targets are those of {T:facts}.'
     Tbl 'Calibration log' @('Round', 'Change', 'Daily vol.', 'Kurtosis', 'Autocorr. |r|', 'Autocorr. r', 'Days > 3%', 'Corr. vol.-|r|', 'Autocorr. vol.', 'Facts met') @(
         @('Target', '-', '0.0155-0.0259', '1.21-3.62', '> 0.05', '-0.1 to 0.1', '6.5%-19.4%', '> 0', '> 0', '7 / 7'),
         @('0', 'Initial values (Appendix E)', '0.0042', '9.58 (0.20)', '0.040', '-0.139', '0.2%', '0.204', '0.040', '2 / 7'),
