@@ -73,7 +73,7 @@ Todos os investidores têm as variáveis `double cash` e `int position` e um sta
 | `nFundamentalists` | int | 40 | calibrar |
 | `nChartists` | int | 13 | calibrado (ronda 5) / cenário 3 |
 | `nNoise` | int | 30 | calibrar |
-| `initialPrice` | double | 0.50 | aproximadamente o BCP (€) |
+| `initialPrice` | double | 0.1464 | preço do BCP no início de 2023 (€); no `Teste` 0.4647 |
 | `tickSize` | double | 0.0001 | |
 | `orderLife` | double | 35 | minutos de vida média de uma ordem não executada |
 | `maWindow` | double | 50 | memória da média móvel `stock.ma` (minutos); `ma += (lastPrice - ma) / maWindow` |
@@ -93,10 +93,15 @@ Todos os investidores têm as variáveis `double cash` e `int position` e um sta
 | `panicDuration` | double | 10 | minutos |
 | `noiseRate` / `noiseSigma` | double | 1 / 0.002 | |
 | `mmSpread` / `mmQty` | double / int | 0.004 / 2000 | |
-| `newsRate` | double | 0.002 | pequenas notícias por minuto (cerca de 1 por dia; calibrado na ronda 1) |
-| `activityPersist` / `activitySigma` / `activityNewsJump` | double | 0.6 / 0.05 / 0.4 | atividade diária dos noise traders (pressuposto 37; calibrado nas rondas 6 e 7) |
+| `newsRate` | double | 0.002 | notícias aleatórias por minuto; só usadas se `realShocks` = false |
+| `activityPersist` / `activitySigma` / `activityNewsJump` | double | 0.411 / 0.05 / 0.329 | atividade diária dos noise traders (ronda 11) |
+| `activitySectorJump` / `activityResidJump` | double | 0.140 / 0.285 | subida da atividade por cada 1.65% de choque do setor / de informação não identificada |
+| `startDay` | int | 0 | dia do ficheiro de choques em que a corrida começa (369 = 13/06/2024 nos cenários). **Sempre que se muda o `startDay` ou o `shocksFile`, muda-se também o `initialPrice`** para o fecho do BCP na véspera (0.3494 nos cenários) |
+| `realShocks` | boolean | true | usa os choques reais de `shocksFile` em vez das notícias aleatórias |
+| `shocksFile` | String | "choques_reais.csv" | ficheiro em `data/processed/` (`choques_reais_teste.csv` no `Teste`) |
+| `useResid` / `residBlock` | boolean / int | true / 8 | informação não identificada, sorteada dos resíduos reais em blocos de 8 dias |
 | `attPersist` / `attWeight` | double | 0.7 / 0.6 | atenção diária dos chartists (ronda 8b, configuração A2) |
-| `useAttChart` | boolean | true | ritmo de decisão dos chartists = `chartRate × attention` |
+| `useAttChart` | boolean | false | ritmo dos chartists × `attention` (ronda 8b; desligado no modelo final) |
 | `useAttNoise` | boolean | false | dispersão dos noise traders × `attention` (opção C da ronda 8b, não usada) |
 | `tradeDuringHalt` | boolean | true | fundamentalistas e chartists continuam a enviar ordens durante a reserva (vão para o `pending`) |
 
@@ -113,8 +118,10 @@ Todos os investidores têm as variáveis `double cash` e `int position` e um sta
 | `peakPrice`, `maxDrawdown` | double | queda máxima (KPI) |
 | `nHalts`, `timeHalted` | int, double | KPIs das interrupções |
 | `activity` | double | nível de atividade do dia dos noise traders (começa em 1; muda no `activityEvent`, a cada 510 min, e sobe com cada notícia) |
-| `attention` | double | atenção do dia dos chartists (começa em 1; sobe depois de dias com movimentos grandes e desce aos poucos; atualizada no `activityEvent`) |
-| `dayOpen` | double | preço no início do dia (para medir o movimento diário no `activityEvent`) |
+| `attention` | double | atenção dos chartists (já não é atualizada no modelo final) |
+| `dayOpen` | double | preço no início do dia (não usado no modelo final) |
+| `shockSector`, `shockNews`, `shockPT` | double[] | choques reais por dia, lidos de `shocksFile` no arranque |
+| `resid`, `residToday`, `residPos`, `residLeft`, `meanJump` | double[], double, int, int, double | resíduos reais e sorteio em blocos |
 | `broadcast(String msg)` | função | entrega `msg` ao statechart de todos os agentes |
 | `onFill(Agent t, int side, int q, double p)` | função | atualiza o `cash` e a `position` de quem negociou |
 | `roundTick(double p)` | função | arredonda ao tick |
