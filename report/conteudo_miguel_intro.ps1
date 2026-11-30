@@ -81,13 +81,22 @@ $content['References'] = {
     $refs = @(
         'Barber, B. M., & Odean, T. (2008). All that glitters: The effect of attention and news on the buying behavior of individual and institutional investors. Review of Financial Studies, 21(2), 785-818.',
         'Chiarella, C., & Iori, G. (2002). A simulation analysis of the microstructure of double auction markets. Quantitative Finance, 2(5), 346-353.',
+        'Clark, P. K. (1973). A subordinated stochastic process model with finite variance for speculative prices. Econometrica, 41(1), 135-155.',
+        'Cutler, D. M., Poterba, J. M., & Summers, L. H. (1989). What moves stock prices? Journal of Portfolio Management, 15(3), 4-12.',
         'ESMA (2020). Market impacts of circuit breakers: Evidence from EU trading venues. ESMA Economic Report.',
         'Euronext (2021). Trading Manual for the Euronext cash markets, version of 5 July 2021.',
         'Euronext. Trading safeguards. Euronext Rule Book and trading procedures.',
-        'Lux, T., & Marchesi, M. (1999). Scaling and criticality in a stochastic multi-agent model of a financial market. Nature, 397, 498-500.'
+        'French, K. R., & Roll, R. (1986). Stock return variances: The arrival of information and the reaction of traders. Journal of Financial Economics, 17(1), 5-26.',
+        'Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. The Annals of Statistics, 17(3), 1217-1241.',
+        'Lux, T., & Marchesi, M. (1999). Scaling and criticality in a stochastic multi-agent model of a financial market. Nature, 397, 498-500.',
+        'MacKinlay, A. C. (1997). Event studies in economics and finance. Journal of Economic Literature, 35(1), 13-39.',
+        'Plackett, R. L., & Burman, J. P. (1946). The design of optimum multifactorial experiments. Biometrika, 33(4), 305-325.',
+        'Roll, R. (1988). R². The Journal of Finance, 43(3), 541-566.',
+        'Welch, B. L. (1947). The generalization of Student''s problem when several different population variances are involved. Biometrika, 34(1-2), 28-35.'
     )
     foreach ($r in $refs) { Body $r }
 }
+
 
 $content['Limitations and Future Work'] = {
     Body 'The results must be read in the light of the assumptions that could not be relaxed within the scope of Phase 1. Two of them are critical for the research question. First, fundamentalists and trend followers have no budget constraint: they never run out of cash or shares and are never forced to sell, so the model cannot reproduce the margin calls and forced liquidations that deepen real crashes. Second, the market maker has no inventory limit and never withdraws its quotes, whereas real liquidity providers widen their spreads or leave the book during periods of stress. Both assumptions make the simulated market more resilient than the real one during a crash; the depth of the falls and the loss of liquidity in the shock scenarios are therefore conservative estimates, and part of the effect of the collars on a market without this resilience may not be captured.'
