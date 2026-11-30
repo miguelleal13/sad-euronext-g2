@@ -78,3 +78,11 @@ Lista provisória do João (09/11); mudar tudo de uma vez, de preferência copia
 - [x] CONTRATO e relatório (tabela do Main, noise traders) atualizados
 - [x] Testes do livro (11 PASS) → Ctrl+S → commit
 - [ ] João: Apêndices D e E, pressupostos (30 relaxado, atenção) e resposta ao professor
+
+## Modelo final: Euronext_real (ronda 11) ✅ passado a 24/11
+- [x] `sandbox/matilde/Euronext_real.alp` passou a `model/Euronext_Main/Euronext_Main.alp` (igual ao `Euronext_real2526_t2` da Margarida; nome do modelo e título da experiência `Teste` corrigidos). Cópia do A2 em `C:/Users/ASUS/Desktop/MSc/SAD/Euronext_Main_backup_A2.alp`
+- [x] CONTRATO, relatório (tabela do Main, noise traders, limitações) atualizados
+- [ ] Testes do livro → Ctrl+S → commit
+- [ ] Matilde: parâmetro `startDay` (choque a 5/09/2024, janela 13/06/2024 → 27/11/2024); integrar quando ela mandar
+- [ ] João: teste fora da amostra 2020–21 (dados e instruções a caminho) antes dos cenários finais
+- [ ] Atualizar os meus resumos (`docs/RESUMO_MODELO`, `GUIA_COMPLETO`, `CALIBRACAO_EXPLICADA`, `FACTOS_MODELO_VS_BCP`): ainda dizem A2 e 6 de 7

@@ -10,7 +10,7 @@ $content['Main agent'] = {
     Body '{T:mainParams} lists the parameters and variables of the market core. The parameters that define the scenarios and the output files are presented in Chapter 7.'
     Tbl 'Key parameters and variables present in the Main agent' @('Name', 'Type', 'Value', 'Description') @(
         @('nNoise', 'Parameter (int)', '30', 'Number of noise traders'),
-        @('initialPrice', 'Parameter', '0.50', 'Initial price and fundamental value of the stock (EUR), of the order of magnitude of BCP'),
+        @('initialPrice', 'Parameter', '0.1464', 'Initial price and fundamental value of the stock (EUR): price of BCP at the start of the calibration period'),
         @('tickSize', 'Parameter', '0.0001', 'Minimum price increment (EUR)'),
         @('haltShort', 'Parameter', '3', 'Duration of a reservation period (min)'),
         @('haltLong', 'Parameter', '10', 'Duration of a repeated static reservation (min)'),
@@ -19,12 +19,19 @@ $content['Main agent'] = {
         @('orderLife', 'Parameter', '35', 'Mean lifetime of an order that is not executed (min)'),
         @('maWindow', 'Parameter', '50', 'Memory of the moving average used by trend followers (min)'),
         @('auctionCollar', 'Parameter', '0.06', 'Auction collar: the reopening auction price is limited to this distance from the last price before the reservation'),
-        @('activityPersist', 'Parameter', '0.6', 'Persistence of the daily activity level of the noise traders'),
+        @('activityPersist', 'Parameter', '0.411', 'Persistence of the daily activity level of the noise traders'),
         @('activitySigma', 'Parameter', '0.05', 'Standard deviation of the daily change in the activity level'),
-        @('activityNewsJump', 'Parameter', '0.4', 'Increase in the logarithm of the activity level with each news event'),
+        @('activityNewsJump', 'Parameter', '0.329', 'Increase in the logarithm of the activity level on a day with company news'),
+        @('activitySectorJump', 'Parameter', '0.140', 'Increase in the logarithm of the activity level per 1.65% of sector shock'),
+        @('activityResidJump', 'Parameter', '0.285', 'Increase in the logarithm of the activity level per 1.65% of unidentified information'),
+        @('startDay', 'Parameter (int)', '0', 'Day of the shock file at which the run starts (369 = 13 June 2024 in the scenarios); initialPrice must be the close of the previous day'),
+        @('realShocks', 'Parameter (boolean)', 'true', 'Replaces the random news by the real information shocks read from shocksFile'),
+        @('shocksFile', 'Parameter (String)', 'choques_reais.csv', 'File with the real daily shocks (sector, news, Portugal) of 2023-2024'),
+        @('useResid', 'Parameter (boolean)', 'true', 'Adds the unidentified daily information, drawn from the real residuals of 2023-2024'),
+        @('residBlock', 'Parameter (int)', '8', 'Length of the blocks of consecutive days in which the residuals are drawn'),
         @('attPersist', 'Parameter', '0.7', 'Persistence of the daily attention level of the trend followers'),
         @('attWeight', 'Parameter', '0.6', 'Increase in the logarithm of the attention level after a day with a large price move'),
-        @('useAttChart', 'Parameter (boolean)', 'true', 'Multiplies the decision rate of the trend followers by the attention level'),
+        @('useAttChart', 'Parameter (boolean)', 'false', 'Multiplies the decision rate of the trend followers by the attention level (used in round 8b, switched off in the final model)'),
         @('useAttNoise', 'Parameter (boolean)', 'false', 'Multiplies the price dispersion of the noise traders by the attention level (tested in the calibration, not used)'),
         @('tradeDuringHalt', 'Parameter (boolean)', 'true', 'Fundamentalists and trend followers keep submitting orders during a reservation period'),
         @('runTests', 'Parameter (boolean)', 'false', 'Runs the order book tests at start-up'),
@@ -33,7 +40,7 @@ $content['Main agent'] = {
         @('staticThreshold', 'Variable', '0.08', 'Static collar, relative to the reference price'),
         @('collarsActive', 'Variable (boolean)', 'true', 'Switches the volatility interruptions on or off'),
         @('activity', 'Variable', '1', 'Activity level of the day; multiplies the order sizes of the noise traders'),
-        @('attention', 'Variable', '1', 'Attention level of the day; rises after days with large price moves and decays over the following days')
+        @('attention', 'Variable', '1', 'Attention level of the trend followers (not updated in the final model)')
     ) @(3.2, 3.2, 2.3, 7.3) 'mainParams'
     Tbl 'Key functions present in the Main agent' @('Function', 'Description') @(
         @('roundTick(p)', 'Rounds a price to the tick size'),
@@ -91,7 +98,7 @@ $content['Volatility Interruptions and Reopening Auction'] = {
 }
 
 $content['Noise Trader agent type'] = {
-    Body 'Noise traders represent uninformed participants and provide the baseline trading volume and liquidity of the market. They have no statechart: each noise trader submits orders at random instants, according to a Poisson process with rate noiseRate per minute. Each order is a buy or a sell with equal probability, has a limit price drawn from a normal distribution centred on the mid price with relative standard deviation noiseSigma, and a quantity drawn uniformly between 100 and 1000 shares and multiplied by the activity level of the day (variable activity of the Main agent). Every 510 minutes the event activityEvent updates the logarithm of this level as a first-order autoregressive process (persistence activityPersist, standard deviation activitySigma), and every news event raises it by activityNewsJump, so that trading volume is persistent from one day to the next and higher after news. This mechanism was added during the calibration (Section 6.3). Noise traders keep submitting orders during reservation periods, and so do fundamentalists and trend followers in the calibrated model (parameter tradeDuringHalt); these orders wait in the pending queue and take part in the reopening auction, as in the real market.'
+    Body 'Noise traders represent uninformed participants and provide the baseline trading volume and liquidity of the market. They have no statechart: each noise trader submits orders at random instants, according to a Poisson process with rate noiseRate per minute. Each order is a buy or a sell with equal probability, has a limit price drawn from a normal distribution centred on the mid price with relative standard deviation noiseSigma, and a quantity drawn uniformly between 100 and 1000 shares and multiplied by the activity level of the day (variable activity of the Main agent). At the start of every trading day the event activityEvent updates the logarithm of this level as a first-order autoregressive process (persistence activityPersist, standard deviation activitySigma) and raises it on days with company news (activityNewsJump) and in proportion to the size of the sector shock and of the unidentified information of the day (activitySectorJump and activityResidJump), so that trading volume is persistent from one day to the next and higher on days with information. This mechanism was added during the calibration (Section 6.3). Noise traders keep submitting orders during reservation periods, and so do fundamentalists and trend followers in the calibrated model (parameter tradeDuringHalt); these orders wait in the pending queue and take part in the reopening auction, as in the real market.'
     Tbl 'Key variables and events present in the Noise Trader agent type' @('Name', 'Type', 'Description') @(
         @('cash', 'Variable (double)', 'Available cash; set to a very large value so that noise traders are never constrained'),
         @('position', 'Variable (int)', 'Number of shares held (may become negative)'),
@@ -110,4 +117,68 @@ $content['Order Book Tests'] = {
         @('6', 'Cancel all orders', 'The order book is empty', 'Pass')
     ) @(0.8, 4.7, 8.8, 1.7) 'tests'
     Fig (Join-Path $figDir 'order_book_tests.png') 'Output of the order book tests' 9.0 'tests'
+}
+
+$content['APPENDIX A: Model Parameters and Initial Configuration'] = {
+    Body 'This appendix lists every parameter of the Main agent of the final model (round 11 of the calibration) with its default value, and the configuration used in the scenarios. The default values reproduce the calibration run over the 509 trading days of 2023-2024; the scenarios change only the values listed in the last table. The justification of each value is given in the assumptions register (Appendix E).'
+    Tbl 'Parameters of the market and of the collars' @('Parameter', 'Default', 'Meaning') @(
+        @('initialPrice', '0.1464', 'Initial price and fundamental value (EUR): close of BCP on 30 December 2022'),
+        @('tickSize', '0.0001', 'Price increment (EUR)'),
+        @('orderLife', '35', 'Mean lifetime of an unexecuted order (min); each order lives orderLife x U(0.3, 1.7)'),
+        @('maWindow', '50', 'Memory of the moving average used by trend followers (min)'),
+        @('collarSet', '2', 'Collar set: 0 none, 1 2%/5%, 2 3%/8% (current), 3 5%/10%, 4 custom'),
+        @('customDyn / customStat', '0.03 / 0.08', 'Dynamic and static thresholds used when collarSet = 4'),
+        @('haltShort / haltLong', '3 / 10', 'Duration of a reservation and of a repeated static reservation (min)'),
+        @('auctionCollar', '0.06', 'Limit of the reopening auction price around the last price'),
+        @('tradeDuringHalt', 'true', 'Fundamentalists and trend followers keep submitting orders during a reservation'),
+        @('runTests', 'false', 'Runs the order book tests at start-up')
+    ) @(3.6, 2.4, 10.0) 'apParMarket'
+    Tbl 'Parameters of the investors' @('Parameter', 'Default', 'Meaning') @(
+        @('nNoise / noiseRate / noiseSigma', '30 / 1 / 0.002', 'Number of noise traders, orders per minute each, dispersion of their prices around the mid-quote'),
+        @('nFundamentalists / fundRate / fundBand', '40 / 0.2 / 0.01', 'Number of fundamentalists, decisions per minute each, band around their value'),
+        @('nChartists / chartRate / trendThreshold', '13 / 0.2 / 0.005', 'Number of trend followers, decisions per minute each, threshold of the trend signal'),
+        @('herdThreshold / panicDuration', '2 / 10', 'Sell signals from neighbours that trigger panic; duration of the panic (min)'),
+        @('shockPanicProb', '0.3', 'Probability that a trend follower panics when a negative shock is announced'),
+        @('mmSpread / mmQty', '0.004 / 2000', 'Quoted spread of the market maker and quantity on each side'),
+        @('attPersist / attWeight / useAttChart', '0.7 / 0.6 / false', 'Attention of the trend followers (round 8b); switched off in the final model'),
+        @('useAttNoise', 'false', 'Attention applied to the noise traders (tested in round 8b, not used)')
+    ) @(5.6, 2.8, 7.6) 'apParAgents'
+    Tbl 'Parameters of the information and of the volume' @('Parameter', 'Default', 'Meaning') @(
+        @('realShocks', 'true', 'Uses the real daily information shocks instead of random news'),
+        @('shocksFile', 'choques_reais.csv', 'File with the daily sector, Portuguese market and announcement shocks'),
+        @('startDay', '0', 'Day of the shock file at which the run starts'),
+        @('useResid / residBlock', 'true / 8', 'Unidentified daily information, drawn from the real residuals of 2023-2024 in blocks of 8 days'),
+        @('activityPersist / activitySigma', '0.411 / 0.05', 'Persistence and random part of the daily activity level of the noise traders'),
+        @('activityNewsJump', '0.329', 'Increase of the log activity on announcement days'),
+        @('activitySectorJump / activityResidJump', '0.140 / 0.285', 'Increase of the log activity per 1.65% of sector move and of unidentified move'),
+        @('newsRate', '0.002', 'Random news per minute, used only when realShocks = false'),
+        @('shockOn / shockTime / shockSize', 'false / 30600 / -0.10', 'Scenario shock: on or off, minute (start of day 60) and size')
+    ) @(5.6, 3.2, 7.2) 'apParInfo'
+    Body 'At the start of a run the fundamentalists and trend followers receive 10^9 EUR in cash and 10^9 shares, the noise traders 10^9 EUR and no shares, and the market maker no cash and no shares; the fundamental value is set to initialPrice, and the trend followers are connected in a small-world network in which each one is linked to its three next neighbours on a ring, with a 5% probability of linking instead to a random trend follower.'
+    Tbl 'Configuration of the scenario runs' @('Setting', 'Value') @(
+        @('startDay', '369 (13 June 2024)'),
+        @('initialPrice', '0.3494 (close of BCP on 12 June 2024)'),
+        @('Length of a run', '120 trading days (61 200 min), days 369 to 488 of the shock file'),
+        @('Shock', 'shockOn = true, shockSize = -0.10, shockTime = 30 600 (5 September 2024)'),
+        @('Replications', '30 per configuration, seed 1000 + replication number, run one at a time')
+    ) @(4.0, 12.0) 'apScenarioConfig'
+}
+
+$content['APPENDIX C: Order Book Test Output'] = {
+    Body 'The order book tests of Section 6.1 are run by setting runTests = true and nNoise = 0 in the Main agent and starting the Simulation experiment. Each check prints PASS or FAIL in the AnyLogic console. The final model prints the following eleven checks, all PASS, followed by the reservation opened by test 5.'
+    Tbl 'Console output of the order book tests (final model)' @('Console line', 'What is checked') @(
+        @('PASS 1. no crossing: volume 0', 'Buy at 0.50 and sell at 0.51 do not trade'),
+        @('PASS 1. spread 0.01', 'Best ask minus best bid is 0.01'),
+        @('PASS 2. executes 40 at 0.50', 'A sell of 40 at 0.50 trades at the price of the resting bid'),
+        @('PASS 2. 60 left on the bid', 'Partial execution: 60 shares remain on the bid'),
+        @('PASS 3. FCFS: volume 105', 'The older bid is filled first at the same price'),
+        @('PASS 3. FCFS: second bid keeps 5', 'The newer bid keeps the 5 shares not filled'),
+        @('PASS 4. sweeps two levels: volume 255', 'A buy of 150 consumes the asks at 0.51 and 0.52'),
+        @('PASS 4. last price 0.52', 'The last trade is at the second level'),
+        @('PASS 4. 50 left at 0.52', 'The remaining 50 shares stay on the ask at 0.52'),
+        @('PASS 5. collar: trade blocked', 'A trade 3.8% below the last price is blocked by the dynamic collar'),
+        @('PASS 6. cancelAll empties the book', 'All orders are removed'),
+        @('t = 0.00 min HALT', 'The blocked trade of test 5 opens a reservation'),
+        @('t = 3.01 min REOPEN', 'The reservation lasts 3 minutes and ends with the reopening auction')
+    ) @(6.4, 9.6) 'apTestOutput'
 }
