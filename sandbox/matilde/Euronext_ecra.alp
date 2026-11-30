@@ -3205,7 +3205,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-9739174</Color>
-					<Text><![CDATA[Wider spread = less liquidity.]]></Text>
+					<Text><![CDATA[Wider spread = less liquidity (% of price).]]></Text>
 					<Font>
 						<Name>Segoe UI</Name>
 						<Size>11</Size>
@@ -3273,7 +3273,7 @@ news.statechart.receiveMessage(msg);]]></Body>
 					<Id>1795960136055</Id>
 					<Expression><![CDATA[dataset]]></Expression>
 					<Color>-11907241</Color>
-					<Expression2><![CDATA[Double.isNaN(stock.spread()) ? lastSpread : (lastSpread = stock.spread())]]></Expression2>
+					<Expression2><![CDATA[(stock.halted || !(stock.spread() >= 0)) ? lastSpread : (lastSpread = 100 * stock.spread() / stock.lastPrice)]]></Expression2>
 					<Expression2Flag>true</Expression2Flag>
 						<PointStyle>NONE</PointStyle>
 						<LineWidth>1.0</LineWidth>
@@ -3438,7 +3438,7 @@ news.statechart.receiveMessage(msg);]]></Body>
     			<Histogram>
 					<Id>1795984652522</Id>
 					<Name><![CDATA[chart1]]></Name>
-					<X>676</X><Y>432</Y>
+					<X>676</X><Y>425</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -3544,6 +3544,153 @@ news.statechart.receiveMessage(msg);]]></Body>
 						<Style>0</Style>
 					</Font>
 					<Alignment>LEFT</Alignment>
+				</Text>
+				<Text>
+					<Id>1796054696548</Id>
+					<Name><![CDATA[text35]]></Name>
+					<X>14</X><Y>250</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>270.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[Price (EUR)]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
+				</Text>
+				<Text>
+					<Id>1796054782440</Id>
+					<Name><![CDATA[text36]]></Name>
+					<X>592</X><Y>348</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[Time (min since start)]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
+				</Text>
+				<Text>
+					<Id>1796055086951</Id>
+					<Name><![CDATA[text37]]></Name>
+					<X>32</X><Y>498</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>270.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[Spread (% of price)]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
+				</Text>
+				<Text>
+					<Id>1796056311916</Id>
+					<Name><![CDATA[text38]]></Name>
+					<X>275</X><Y>555</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[Time (min)]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
+				</Text>
+				<Text>
+					<Id>1796056375792</Id>
+					<Name><![CDATA[text39]]></Name>
+					<X>360</X><Y>500</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>270.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[Number of orders]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
+				</Text>
+				<Text>
+					<Id>1796056489506</Id>
+					<Name><![CDATA[text40]]></Name>
+					<X>672</X><Y>506</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>270.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[Share of minutes (%)]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
+				</Text>
+				<Text>
+					<Id>1796056604824</Id>
+					<Name><![CDATA[text41]]></Name>
+					<X>910</X><Y>575</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-9739174</Color>
+					<Text><![CDATA[1-minute log return]]></Text>
+					<Font>
+						<Name>Segoe UI</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>CENTER</Alignment>
 				</Text>
 			</Presentation>
 
