@@ -43,7 +43,7 @@ $content['How a Market Fall Propagates'] = {
     Bullets @(
         'trend followers sell because the price is falling, and herding spreads the selling from one investor to the next;',
         'investors in panic sell large quantities below the market price, consuming the buy side of the order book;',
-        'market makers, who normally provide liquidity, withdraw their quotes when uncertainty rises, removing liquidity exactly when it is most needed.'
+        'in real markets, market makers, who normally provide liquidity, may withdraw their quotes when uncertainty rises, removing liquidity exactly when it is most needed (the market maker of the model keeps quoting; a withdrawal rule is discussed as future work in Chapter 10).'
     )
     Body 'In this way, a moderate piece of bad news can turn into a crash that goes far beyond its original cause.'
 }
