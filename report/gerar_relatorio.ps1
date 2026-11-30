@@ -159,6 +159,7 @@ try {
     # ---------------- Front matter ----------------
     $sel.InsertBreak(7)   # page break
     Para 'Abstract' $sNormal 0 16 $true
+    if ($content.ContainsKey('Abstract')) { & $content['Abstract'] }
     $sel.InsertBreak(7)
     Para 'Contents' $sNormal 0 16 $true
     $tocRange = $sel.Range
