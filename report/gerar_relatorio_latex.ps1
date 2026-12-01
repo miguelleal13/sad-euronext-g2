@@ -238,11 +238,12 @@ try {
         $sum = 0; foreach ($wc in $widthsCm) { $sum += $wc * 28.35 }
         $scale = if ($sum -gt $textWidth) { $textWidth / $sum } else { 1 }
         for ($c = 1; $c -le $nc; $c++) {
-            $t.Columns.Item($c).Width = $widthsCm[$c - 1] * 28.35 * $scale
+            $t.Columns.Item($c).Width = [Math]::Max($widthsCm[$c - 1] * 28.35 * $scale, 27)
             $t.Cell(1, $c).Range.Text = (Typo $headers[$c - 1])
         }
         $t.Range.ParagraphFormat.Hyphenation = $false
-        if ($nr -le 16) {
+        $chars = 0; foreach ($row in $rows) { foreach ($c0 in $row) { $chars += ([string]$c0).Length } }
+        if ($nr -le 16 -and $chars -le 1400) {
             $t.Range.ParagraphFormat.KeepWithNext = -1
             $t.Rows.Item($nr).Range.ParagraphFormat.KeepWithNext = 0
         } else {
