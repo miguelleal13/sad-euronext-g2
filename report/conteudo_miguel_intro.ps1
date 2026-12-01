@@ -105,3 +105,27 @@ $content['Limitations and Future Work'] = {
     Body 'Other simplifications are less critical but limit the scope of the conclusions: a single stock is modelled, without contagion to other stocks or to the index; the trading day is a continuous session without opening and closing auctions; the shocks are stylised news events and not reproductions of historical crashes; and the behavioural parameters of the agents are not observable, so they were taken from the literature, calibrated against daily stylised facts and tested in the sensitivity analysis.'
     Body 'These limitations suggest several directions for future work. Budget constraints with leverage and margin calls, and a market maker that withdraws when its inventory or losses exceed a limit, would make the market fragile in the way real markets are during crashes, which is precisely when the collars are expected to matter. Agents that switch between fundamentalist and trend-following strategies according to their recent performance, as in Lux and Marchesi (1999), could generate part of the unidentified movements endogenously instead of drawing them from the data. Extending the model to several PSI stocks would allow the study of contagion and of the interaction between the collars of different stocks, and adding the opening and closing auctions would complete the Euronext trading day. Finally, a longer sample of intraday data would allow the depth of the order book and the noise traders to be calibrated at the time scale at which the collars operate.'
 }
+
+$content['Data and Stylised Facts'] = {
+    Body 'This chapter presents the data used to build and calibrate the model: the sources of the BCP data, the seven stylised facts that the model must reproduce, the real information shocks that drive it and the key assumptions behind it.'
+}
+
+$content['System Modelling'] = {
+    Body 'This chapter describes the modelling approach and the implementation of the model in AnyLogic: the Main agent, the order book and the volatility interruptions, and each type of investor, with its parameters, variables, functions and statechart.'
+}
+
+$content['Simulation Interface and User Controls'] = {
+    Body 'This chapter presents how a user works with the simulator: the initial setup page in which a scenario is chosen, the dashboard that shows the market during a run, and the output files used to analyse the results.'
+}
+
+$content['Verification, Calibration and Validation'] = {
+    Body 'This chapter shows how the model was checked. The order book tests and the extreme condition tests verify that it works as intended, the calibration fits it to the stylised facts of BCP, and the validation tests it on periods that were not used to build it.'
+}
+
+$content['Results'] = {
+    Body 'This chapter presents the results of the experiments described in Chapter 7, in the same order. For each configuration of the collars it reports the maximum fall, the probability of a crash and the cost in liquidity, compared with the same market without collars.'
+}
+
+$content['Conclusions'] = {
+    Body 'This chapter answers the research questions, gives the recommendation on the collars that follows from the model, and discusses the limitations of the model and possible directions for future work.'
+}

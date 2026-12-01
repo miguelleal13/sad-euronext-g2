@@ -107,7 +107,7 @@ try {
     $front = $doc.Styles.Add('FrontTitle', 1)
     $front.BaseStyle = $normal.NameLocal
     $front.Font.Size = 24.88; $front.Font.Bold = $true
-    $front.ParagraphFormat.SpaceBefore = 90; $front.ParagraphFormat.SpaceAfter = 30
+    $front.ParagraphFormat.SpaceBefore = 60; $front.ParagraphFormat.SpaceAfter = 24
     $front.ParagraphFormat.FirstLineIndent = 0
     $front.ParagraphFormat.KeepWithNext = -1
     $front.ParagraphFormat.LineSpacingRule = 0

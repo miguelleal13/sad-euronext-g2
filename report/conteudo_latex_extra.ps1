@@ -1,10 +1,10 @@
 ﻿# Extra sections used only by gerar_relatorio_latex.ps1 (epigraph and executive summary).
 
 $content['Epigraph'] = {
-    Para ([char]0x201C + 'Markets can remain irrational longer than you can remain solvent.' + [char]0x201D) $sNormal 2 11 $false $true
+    Para ([char]0x201C + 'The purpose of computing is insight, not numbers.' + [char]0x201D) $sNormal 2 11 $false $true
     Para ''
     Para ''
-    Para 'John Maynard Keynes (attributed)' $sNormal 2 11
+    Para 'Richard W. Hamming' $sNormal 2 11
 }
 
 $content['Executive summary'] = {
@@ -15,11 +15,11 @@ $content['Executive summary'] = {
         'in a market like the calibrated BCP, crashes are rare and the current collars change the maximum fall by only 0.3 points, at the cost of about 10 minutes without continuous trading;',
         'as the share of trend followers grows, crashes become almost certain and the collars reduce the maximum fall significantly, by up to 8 points; they never change the level at which the price settles, which reflects the information;',
         'the static collar does the work; the dynamic collar was never binding in the model, and a 10-minute reservation adds stopped time without a consistent gain over 3 minutes;',
-        'the cost of the collars is time without continuous trading, not spread or volume, and the wide static thresholds of 10% to 12% give the most protection per minute stopped in every market: with 60 trend followers 12% avoids practically the same fall as the current 8% (4.2 against 4.7 points) with 29 instead of 72 minutes of reservation; only the tight thresholds of 5% to 6% reduce the number of crashes, at the cost of two hours or more without trading.'
+        'the cost of the collars is time without continuous trading, not spread or volume; the wide static thresholds of 10% to 12% give the most protection per minute stopped (with 60 trend followers, 12% avoids almost the same fall as the current 8% with 29 instead of 72 minutes of reservation), and only 5% to 6% reduce the number of crashes, at the cost of two hours or more without trading.'
     )
     Body 'The recommendation, which is not investment advice, depends on the condition of the market ({T:recCollar}). In normal conditions, like those of BCP today, the collars do not reduce the fall, so the static threshold can be widened from 8% to 10% to 12% to stop the market less. In fragile markets the same 10% to 12% remains the most efficient choice; a tighter 5% to 6% is worth it only when avoiding a crash is the priority and two hours without trading are acceptable. In every case the 3-minute reservation should be kept, and the dynamic threshold can stay as it is. Because the investors never run out of cash and the market maker never withdraws, the falls are conservative estimates.'
     Body 'Keywords: agent-based simulation; circuit breakers; volatility interruptions; herding; order book; Euronext Lisbon; decision support.'
-    $kw = $sel.Paragraphs.Item(1).Previous(1).Range; $kw.SetRange($kw.Start, $kw.Start + 9); $kw.Font.Bold = 1
+    $kw = $sel.Paragraphs.Item(1).Previous(1).Range; $kw.SetRange($kw.Start, $kw.Start + 9); $kw.Font.Bold = 1; $kw.ParagraphFormat.SpaceBefore = 12; $kw.ParagraphFormat.FirstLineIndent = 0
 }
 
 $content['APPENDIX G: Experiment Interfaces (Parameter Variation and Monte Carlo)'] = {
