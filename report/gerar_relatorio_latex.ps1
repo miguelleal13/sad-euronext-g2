@@ -6,6 +6,7 @@ $ErrorActionPreference = 'Stop'
 # It reads the same section texts (conteudo_*.ps1) as gerar_relatorio.ps1 and does not change them.
 
 $font = 'LM Roman 10'
+$mono = 'Courier New'
 $headerLeft = 'Decision Support Systems'
 $headerRight = '2026/2027'
 $footerCentre = 'Euronext Lisbon Simulator - Group 2'
@@ -23,7 +24,12 @@ try {
     $ps.HeaderDistance = 15 * 2.835; $ps.FooterDistance = 15 * 2.835
     $textWidth = $ps.PageWidth - $ps.LeftMargin - $ps.RightMargin
 
+    $doc.AutoHyphenation = $true
+    $doc.HyphenationZone = 18
+    $doc.ConsecutiveHyphensLimit = 2
+    $doc.HyphenateCaps = $false
     $normal = $doc.Styles.Item($sNormal)
+    $normal.LanguageID = 2057
     $normal.Font.Name = $font
     $normal.Font.Size = 11
     $normal.ParagraphFormat.SpaceBefore = 0
@@ -45,6 +51,7 @@ try {
         $st.ParagraphFormat.KeepWithNext = -1
         $st.ParagraphFormat.PageBreakBefore = $false
         $st.ParagraphFormat.LineSpacingRule = 0
+        $st.ParagraphFormat.Hyphenation = $false
     }
     $cap = $doc.Styles.Item($sCaption)
     $cap.Font.Name = $font; $cap.Font.Size = 10; $cap.Font.Bold = $false; $cap.Font.Italic = $false; $cap.Font.Color = 0
@@ -133,6 +140,7 @@ try {
     function Chapter([string]$text) {
         NewSection
         $script:chapter++
+        $script:capPrefix = [string]$script:chapter
         $sel.Style = $doc.Styles.Item('ChapterLabel').NameLocal
         $sel.TypeText("Chapter $($script:chapter)")
         $sel.TypeParagraph()
@@ -146,6 +154,8 @@ try {
         NewSection
         $letter = $key.Substring(9, 1)
         $title = $key.Substring($key.IndexOf(':') + 2)
+        $script:capPrefix = $letter
+        $script:appendixLetter = $letter
         $sel.Style = $doc.Styles.Item('ChapterLabel').NameLocal
         $sel.TypeText("Appendix $letter")
         $sel.TypeParagraph()
@@ -162,6 +172,23 @@ try {
         if ($content.ContainsKey($key)) { & $content[$key] }
     }
 
+    function Typo([string]$t) {
+        $t = [regex]::Replace($t, '(?<=\b(?:19|20)\d\d)-(?=(?:(?:19|20)\d\d|\d\d)\b(?!-))', [string][char]0x2013)
+        $t = [regex]::Replace($t, '(?<![\w.\)\]])-(?=\d)', [string][char]0x2212)
+        return $t
+    }
+    $idRegex = '(\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9_]*(?:\(\))?|\b[A-Za-z_]+\(\))'
+    function TypeRich([string]$txt) {
+        foreach ($q in [regex]::Split((Typo $txt), $idRegex)) {
+            if ($q -match "^$idRegex$") {
+                $sel.Font.Name = $mono; $sel.Font.Size = [single]10
+                $sel.TypeText($q)
+                $sel.Font.Name = $font; $sel.Font.Size = [single]11
+            } elseif ($q) { $sel.TypeText($q) }
+        }
+    }
+    $script:capPrefix = ''
+    $script:appendixLetter = ''
     foreach ($lbl in 'Figure', 'Table') { try { $word.CaptionLabels.Add($lbl) | Out-Null } catch {} }
     function Body([string]$text) {
         $sel.Style = $doc.Styles.Item($sNormal).NameLocal
@@ -171,7 +198,7 @@ try {
             if ($part -match '^\{([TF]):([A-Za-z0-9_]+)\}$') {
                 $doc.Fields.Add($sel.Range, -1, "REF ref_$($Matches[1])_$($Matches[2]) \h", $false) | Out-Null
                 $sel.EndKey(6) | Out-Null
-            } elseif ($part) { $sel.TypeText($part) }
+            } elseif ($part) { TypeRich $part }
         }
         $sel.TypeParagraph()
     }
@@ -189,11 +216,11 @@ try {
         $sel.ParagraphFormat.FirstLineIndent = 0
         $sel.ParagraphFormat.KeepWithNext = [int]($label -eq 'Table') * -1
         $start = $sel.Start
-        $sel.TypeText("$label ")
-        $doc.Fields.Add($sel.Range, -1, "SEQ $label \* ARABIC", $false) | Out-Null
+        $sel.TypeText("$label $($script:capPrefix).")
+        $doc.Fields.Add($sel.Range, -1, "SEQ $label \* ARABIC \s 1", $false) | Out-Null
         $sel.EndKey(6) | Out-Null
         if ($key) { $doc.Bookmarks.Add("ref_$($label.Substring(0,1))_$key", $doc.Range($start, $sel.Start)) | Out-Null }
-        $sel.TypeText(": $text")
+        $sel.TypeText(": " + (Typo $text))
         $sel.TypeParagraph()
         $sel.Style = $doc.Styles.Item($sNormal).NameLocal
     }
@@ -212,14 +239,14 @@ try {
         $scale = if ($sum -gt $textWidth) { $textWidth / $sum } else { 1 }
         for ($c = 1; $c -le $nc; $c++) {
             $t.Columns.Item($c).Width = $widthsCm[$c - 1] * 28.35 * $scale
-            $t.Cell(1, $c).Range.Text = $headers[$c - 1]
+            $t.Cell(1, $c).Range.Text = (Typo $headers[$c - 1])
         }
         $t.Range.ParagraphFormat.KeepWithNext = 0
         $t.Rows.Item(1).Range.ParagraphFormat.KeepWithNext = -1
         $t.Rows.Item(1).Range.Font.Bold = 1
         $t.Rows.Item(1).HeadingFormat = -1
         for ($r = 0; $r -lt $rows.Count; $r++) {
-            for ($c = 1; $c -le $nc; $c++) { $t.Cell($r + 2, $c).Range.Text = [string]$rows[$r][$c - 1] }
+            for ($c = 1; $c -le $nc; $c++) { $t.Cell($r + 2, $c).Range.Text = (Typo ([string]$rows[$r][$c - 1])) }
         }
         $top = $t.Rows.Item(1).Borders.Item(-1); $top.LineStyle = 1; $top.LineWidth = 12
         $mid = $t.Rows.Item(1).Borders.Item(-3); $mid.LineStyle = 7; $mid.LineWidth = 4
@@ -237,6 +264,8 @@ try {
         $shape = $sel.InlineShapes.AddPicture($path)
         $ratio = $shape.Height / $shape.Width
         $w = [Math]::Min($widthCm * 28.35, $textWidth)
+        if ($script:appendixLetter -eq 'G') { $w = 14.5 * 28.35 }
+        if ($w * $ratio -gt 20 * 28.35) { $w = 20 * 28.35 / $ratio }
         $shape.Width = $w
         $shape.Height = $w * $ratio
         $sel.TypeParagraph()
@@ -439,6 +468,20 @@ try {
     try { foreach ($t in $doc.TablesOfContents) { $t.Update(); $t.Range.Font.Color = -16777216; $t.Range.Font.Size = 11 } } catch { }
     try { foreach ($tof in $doc.TablesOfFigures) { $tof.Update() } } catch { }
     try { foreach ($t in $doc.TablesOfContents) { $t.Range.Font.Color = -16777216; $t.Range.Font.Size = 11 } } catch { }
+    while ($true) {
+        $r = $doc.Content
+        $fd = $r.Find
+        $fd.ClearFormatting()
+        $fd.Text = '^^'
+        $fd.Forward = $true
+        $fd.Wrap = 0
+        if (-not $fd.Execute()) { break }
+        $s0 = $r.Start
+        $tail = $doc.Range($r.End, [Math]::Min($r.End + 12, $doc.Content.End)).Text
+        $m = [regex]::Match($tail, '^(\([^)]{1,8}\)|\d+)')
+        $r.Delete() | Out-Null
+        if ($m.Success) { $doc.Range($s0, $s0 + $m.Length).Font.Superscript = $true }
+    }
     $doc.SaveAs2($OutPath, 16)
     $pdf = [System.IO.Path]::ChangeExtension($OutPath, '.pdf')
     $doc.SaveAs2($pdf, 17)
