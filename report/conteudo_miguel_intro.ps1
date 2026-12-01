@@ -20,7 +20,7 @@ $content["Simulation's Objectives"] = {
         'compare collar thresholds and reservation durations in terms of the maximum fall and of the loss of liquidity;',
         'search for the thresholds that minimise the maximum fall for an acceptable loss of liquidity (traded volume, spread and time without continuous trading).'
     )
-    Body 'Following the feedback received on the project proposal, the project is limited to a single stock (Phase 1). Leveraged investors, brokers and contagion between stocks are discussed as possible extensions in Chapter 10.'
+    Body 'Following the feedback received on the project proposal, the project is limited to a single stock and its order book. Leveraged investors, brokers and contagion between stocks are discussed as possible extensions in Chapter 10.'
 }
 
 $content['Report Structure'] = {
@@ -99,9 +99,37 @@ $content['References'] = {
 
 
 $content['Limitations and Future Work'] = {
-    Body 'The results must be read in the light of the assumptions that could not be relaxed within the scope of Phase 1. Two of them are critical for the research question. First, fundamentalists and trend followers have no budget constraint: they never run out of cash or shares and are never forced to sell, so the model cannot reproduce the margin calls and forced liquidations that deepen real crashes. Second, the market maker has no inventory limit and never withdraws its quotes, whereas real liquidity providers widen their spreads or leave the book during periods of stress. Both assumptions make the simulated market more resilient than the real one during a crash; the depth of the falls and the loss of liquidity in the shock scenarios are therefore conservative estimates, and part of the effect of the collars on a market without this resilience may not be captured.'
+    Body 'The results must be read in the light of the assumptions that could not be relaxed within the scope of this project. Two of them are critical for the research question. First, fundamentalists and trend followers have no budget constraint: they never run out of cash or shares and are never forced to sell, so the model cannot reproduce the margin calls and forced liquidations that deepen real crashes. Second, the market maker has no inventory limit and never withdraws its quotes, whereas real liquidity providers widen their spreads or leave the book during periods of stress. Both assumptions make the simulated market more resilient than the real one during a crash; the depth of the falls and the loss of liquidity in the shock scenarios are therefore conservative estimates, and part of the effect of the collars on a market without this resilience may not be captured. The permanent liquidity of the market maker and of the noise traders is also the reason why the dynamic collar was never binding: after the shock the price falls through many small trades instead of jumping, whereas in a real market in which liquidity disappears a single trade can move the price by several percent, and the dynamic collar may then play a larger role than in the model.'
     Body 'Third, about 42% of the daily variance of BCP comes from movements that cannot be associated with any identified source of information. The model reproduces their size and statistical properties by drawing them from the real residuals of 2023-2024, but it does not explain why they occur. Their size is typical of the present BCP (Section 3.3); during the crisis of the bank in 2011-2017 they were about twice as large, so in a banking crisis like that one the information hitting the stock, and therefore the falls and the use of the collars, would be larger than in the shock scenarios, which are conservative in this respect.'
     Body 'Fourth, the model is calibrated on daily data, while the collars act within minutes. At the one-minute scale the model is about four times noisier than BCP and its one-minute returns revert, because the noise traders place their orders around the mid-quote with a dispersion of 0.2% and the market maker quotes 0.2% on each side, whereas the real book is much deeper (Section 6.3). This noise is an order of magnitude below the collar thresholds and does not trigger reservations by itself, so it has little effect on the comparison between collar configurations, but the absolute values of the liquidity indicators should be read as differences between scenarios. Finally, the sensitivity analysis was run in the calibrated market only, and not in the fragile markets with many trend followers in which the collars have an effect.'
     Body 'Other simplifications are less critical but limit the scope of the conclusions: a single stock is modelled, without contagion to other stocks or to the index; the trading day is a continuous session without opening and closing auctions; the shocks are stylised news events and not reproductions of historical crashes; and the behavioural parameters of the agents are not observable, so they were taken from the literature, calibrated against daily stylised facts and tested in the sensitivity analysis.'
     Body 'These limitations suggest several directions for future work. Budget constraints with leverage and margin calls, and a market maker that withdraws when its inventory or losses exceed a limit, would make the market fragile in the way real markets are during crashes, which is precisely when the collars are expected to matter. Agents that switch between fundamentalist and trend-following strategies according to their recent performance, as in Lux and Marchesi (1999), could generate part of the unidentified movements endogenously instead of drawing them from the data. Extending the model to several PSI stocks would allow the study of contagion and of the interaction between the collars of different stocks, and adding the opening and closing auctions would complete the Euronext trading day. Finally, a longer sample of intraday data would allow the depth of the order book and the noise traders to be calibrated at the time scale at which the collars operate.'
+}
+
+$content['Data and Stylised Facts'] = {
+    Body 'This chapter presents the data used to build and calibrate the model: the sources of the BCP data, the seven stylised facts that the model must reproduce, the real information shocks that drive it and the key assumptions behind it.'
+}
+
+$content['System Modelling'] = {
+    Body 'This chapter describes the modelling approach and the implementation of the model in AnyLogic: the Main agent, the order book and the volatility interruptions, and each type of investor, with its parameters, variables, functions and statechart.'
+}
+
+$content['Simulation Interface and User Controls'] = {
+    Body 'This chapter presents how a user works with the simulator: the initial setup page in which a scenario is chosen, the dashboard that shows the market during a run, and the output files used to analyse the results.'
+}
+
+$content['Verification, Calibration and Validation'] = {
+    Body 'This chapter shows how the model was checked. The order book tests and the extreme condition tests verify that it works as intended, the calibration fits it to the stylised facts of BCP, and the validation tests it on periods that were not used to build it.'
+}
+
+$content['Results'] = {
+    Body 'This chapter presents the results of the experiments described in Chapter 7, in the same order. For each configuration of the collars it reports the maximum fall, the probability of a crash and the cost in liquidity, compared with the same market without collars.'
+}
+
+$content['Conclusions'] = {
+    Body 'This chapter answers the research questions, gives the recommendation on the collars that follows from the model, and discusses the limitations of the model and possible directions for future work.'
+}
+
+$content['Implementation'] = {
+    Body 'This section describes the implementation of each agent type of the model, from the Main agent and the order book to the investors and the news.'
 }
