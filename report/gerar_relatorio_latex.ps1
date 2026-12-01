@@ -268,11 +268,11 @@ try {
     Para 'Porto, December 2026' $sNormal 1 12
     Para ''
     Para 'Group 2' $sNormal 1 12 $true
-    Para 'Supervisors:' $sNormal 1 12
+    Para ''
+    Para 'Supervisors:' $sNormal 1 12 $true
     foreach ($p in 'Prof. Luís Filipe Ribeiro dos Santos Guimarães', 'Prof. Luís Gonçalo Rodrigues Reis Figueira', 'Prof. Diogo Emanuel Pereira Miranda', 'Prof. Nuno André Azevedo Marques') { Para $p $sNormal 1 12 }
     Para ''
-    Para 'Students and authors:' $sNormal 1 12
-    Para ''
+    Para 'Students and authors:' $sNormal 1 12 $true
     foreach ($p in 'João Paulo Ferreira Ribeiro up202303467', 'Margarida Carvalhal Martins up202303913', 'Matilde Barroso Costa up202303970', 'Miguel Alexandre da Fonseca Leal up202205197') { Para $p $sNormal 1 12 }
 
     # ---------------- Epigraph ----------------
