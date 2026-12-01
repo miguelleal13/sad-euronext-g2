@@ -76,10 +76,13 @@ for (int i = 0; i < n; i++)
         if (a != b && !a.getConnections().contains(b)) a.connectTo(b);
     }
     
-for (Chartist c : chartists) c.nb = c.getConnections().toArray(new Chartist[0]);]]></StartupCode>
+for (Chartist c : chartists) c.nb = c.getConnections().toArray(new Chartist[0]);
+
+traceln("Total shares (start): " + (long) (sum(noiseTraders, a -> (double) a.position) + sum(fundamentalists, a -> (double) a.position) + sum(chartists, a -> (double) a.position) + marketMaker.position));]]></StartupCode>
 			<DestroyCode><![CDATA[pricesFile.close();
 haltsFile.close();
-traceln("nHalts=" + nHalts + "  timeHalted=" + timeHalted + "  maxDrawdown=" + maxDrawdown);]]></DestroyCode>
+traceln("nHalts=" + nHalts + "  timeHalted=" + timeHalted + "  maxDrawdown=" + maxDrawdown);
+traceln("Total shares (end): " + (long) (sum(noiseTraders, a -> (double) a.position) + sum(fundamentalists, a -> (double) a.position) + sum(chartists, a -> (double) a.position) + marketMaker.position));]]></DestroyCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1792673663018</Id>
