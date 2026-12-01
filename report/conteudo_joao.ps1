@@ -109,7 +109,7 @@ $content['Fundamentalist agent type'] = {
 $content['APPENDIX E: Assumptions Register'] = {
     Body 'Test: C = calibrated against the stylised facts; S = sensitivity analysis; V = extreme condition tests; — = fixed rule or simplification. The Value column is updated with the calibrated values at the end of the project.'
     Tbl 'Assumptions register' @('#', 'Assumption', 'Value', 'Justification / source', 'Test') @(
-        @('1', 'A single stock (BCP), without contagion', '—', 'Phase 1 scope, as recommended', '—'),
+        @('1', 'A single stock (BCP), without contagion', '—', 'Scope agreed after the feedback on the project proposal', '—'),
         @('2', 'Collar rules for PSI constituents: ±3% dynamic (last traded price), ±8% static (opening or previous reference price), 3-min reservation, 10 min for a consecutive static reservation in the same direction, reopening auction', 'real rules', 'Euronext Trading safeguards (consulted on 31/10/2026); appendix to Trading Manuals 4-01 (2025), group P0 Equities PSI', '—'),
         @('3', 'Continuous 510-min trading day (08:00-16:30 Lisbon time, i.e. 09:00-17:30 CET); no overnight, pre-opening, opening or closing auctions', '510 min', 'Hours confirmed in the Euronext appendix to Trading Manuals 4-01 (2025); the static reference changes every 510 min', '—'),
         @('4', 'Initial price and initial fundamental value', '0.1464 €', 'Closing price of BCP on 30 December 2022 (start of the calibration period)', '—'),
