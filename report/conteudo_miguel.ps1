@@ -42,7 +42,7 @@ $content['Order Book (Stock agent type)'] = {
         @('refPrice', 'double', 'Reference price of the static collar (opening or last auction price)'),
         @('ma', 'double', 'Moving average of the price, used by the trend followers'),
         @('halted', 'boolean', 'True during a reservation period'),
-        @('volume', 'int', 'Cumulative traded volume'),
+        @('volume', 'long', 'Cumulative traded volume'),
         @('lastStaticDir', 'int', 'Direction of the last static collar of the day (+1 or -1)')
     ) @(3.0, 4.2, 8.8)
     Tbl 'Key functions present in the Stock agent type' @('Function', 'Description') @(
