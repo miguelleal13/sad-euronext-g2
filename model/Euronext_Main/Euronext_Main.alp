@@ -9919,6 +9919,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1793125025829</Id>
 			<Name><![CDATA[Cenario2]]></Name>
@@ -10295,6 +10296,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1793125025833</Id>
 			<Name><![CDATA[Cenario4]]></Name>
@@ -10689,6 +10691,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1793183615577</Id>
 			<Name><![CDATA[Cenario3]]></Name>
@@ -11077,6 +11080,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795461421280</Id>
 			<Name><![CDATA[Teste]]></Name>
@@ -11441,6 +11445,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795607559127</Id>
 			<Name><![CDATA[Teste2020]]></Name>
@@ -11805,6 +11810,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795713956499</Id>
 			<Name><![CDATA[Base]]></Name>
@@ -12178,6 +12184,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795719718840</Id>
 			<Name><![CDATA[Limiares]]></Name>
@@ -12569,6 +12576,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795775987311</Id>
 			<Name><![CDATA[Sens_orderLife]]></Name>
@@ -13108,6 +13116,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795777612115</Id>
 			<Name><![CDATA[Sens_nChartists]]></Name>
@@ -13647,6 +13656,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795778231194</Id>
 			<Name><![CDATA[Sens_trendThreshold]]></Name>
@@ -14186,6 +14196,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795778801874</Id>
 			<Name><![CDATA[Sens_nNoise]]></Name>
@@ -14725,6 +14736,7 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>
+		<!--   =========  Parameter Variation Experiment   ========  -->
 		<ParamVariationExperiment ActiveObjectClassId="1792673663013">
 			<Id>1795822572457</Id>
 			<Name><![CDATA[sensibilidade_noiseRate]]></Name>
@@ -15264,11 +15276,6 @@ getPresentation().setPresentable(getEngine().getRoot());]]></OnClickCode>
 				<ExpressionForConfidenceComputation><![CDATA[0]]></ExpressionForConfidenceComputation>
 			</ReplicationsProperties>
 		</ParamVariationExperiment>	
-		<!--   =========  Parameter Variation Experiment   ========  -->
-		<!--   =========  Parameter Variation Experiment   ========  -->
-		<!--   =========  Parameter Variation Experiment   ========  -->
-		<!--   =========  Parameter Variation Experiment   ========  -->
-		<!--   =========  Parameter Variation Experiment   ========  -->
 	</Experiments>
 	<JavaClasses>
 		<!--   =========   Java Class   ========  -->
