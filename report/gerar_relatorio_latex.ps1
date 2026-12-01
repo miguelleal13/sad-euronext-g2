@@ -241,8 +241,14 @@ try {
             $t.Columns.Item($c).Width = $widthsCm[$c - 1] * 28.35 * $scale
             $t.Cell(1, $c).Range.Text = (Typo $headers[$c - 1])
         }
-        $t.Range.ParagraphFormat.KeepWithNext = 0
-        $t.Rows.Item(1).Range.ParagraphFormat.KeepWithNext = -1
+        $t.Range.ParagraphFormat.Hyphenation = $false
+        if ($nr -le 16) {
+            $t.Range.ParagraphFormat.KeepWithNext = -1
+            $t.Rows.Item($nr).Range.ParagraphFormat.KeepWithNext = 0
+        } else {
+            $t.Range.ParagraphFormat.KeepWithNext = 0
+            $t.Rows.Item(1).Range.ParagraphFormat.KeepWithNext = -1
+        }
         $t.Rows.Item(1).Range.Font.Bold = 1
         $t.Rows.Item(1).HeadingFormat = -1
         for ($r = 0; $r -lt $rows.Count; $r++) {
@@ -313,9 +319,6 @@ try {
     $sel.InsertBreak(7)
     BigTitle 'Executive summary' $false
     if ($content.ContainsKey('Executive summary')) { & $content['Executive summary'] }
-    $sel.InsertBreak(7)
-    BigTitle 'Abstract' $false
-    if ($content.ContainsKey('Abstract')) { & $content['Abstract'] }
     $sel.InsertBreak(7)
     BigTitle 'Contents' $false
     $doc.Fields.Add($sel.Range, -1, 'TOC \o "1-3" \h \z \u', $false) | Out-Null
