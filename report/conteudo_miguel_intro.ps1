@@ -129,3 +129,7 @@ $content['Results'] = {
 $content['Conclusions'] = {
     Body 'This chapter answers the research questions, gives the recommendation on the collars that follows from the model, and discusses the limitations of the model and possible directions for future work.'
 }
+
+$content['Implementation'] = {
+    Body 'This section describes the implementation of each agent type of the model, from the Main agent and the order book to the investors and the news.'
+}
