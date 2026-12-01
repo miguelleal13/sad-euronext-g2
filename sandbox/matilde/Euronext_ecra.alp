@@ -74,7 +74,9 @@ for (int i = 0; i < n; i++)
         Chartist a = chartists.get(i);
         Chartist b = randomTrue(0.05) ? randomFrom(chartists) : chartists.get((i + j) % n);
         if (a != b && !a.getConnections().contains(b)) a.connectTo(b);
-    }]]></StartupCode>
+    }
+    
+for (Chartist c : chartists) c.nb = c.getConnections().toArray(new Chartist[0]);]]></StartupCode>
 			<DestroyCode><![CDATA[pricesFile.close();
 haltsFile.close();
 traceln("nHalts=" + nHalts + "  timeHalted=" + timeHalted + "  maxDrawdown=" + maxDrawdown);]]></DestroyCode>
@@ -6795,6 +6797,18 @@ lastAction = -1; lastActionTime = time();]]></EntryAction>
 						</InitialValue>
 					</Properties>
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796145731208</Id>
+					<Name><![CDATA[nb]]></Name>
+					<X>60</X><Y>340</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[Chartist[]]]></Type>        
+					</Properties>
+				</Variable>
 			</Variables>
 			<StatechartElements>
 				<StatechartElement Class="State" ParentState="ROOT_NODE">
@@ -7430,11 +7444,11 @@ for (Agent n : getConnections())
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<XCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09)) * (getConnections().get(index).getX() - getX())]]></XCode>
-					<YCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09)) * (getConnections().get(index).getY() - getY())]]></YCode>
+					<XCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09)) * (nb[index].getX() - getX())]]></XCode>
+					<YCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09)) * (nb[index].getY() - getY())]]></YCode>
 					<VisibleCode><![CDATA[time() - signalTime < 10]]></VisibleCode>
 					<ReplicationCode Class="CodeValue">
-						<Code><![CDATA[time() < 1 ? 0 : getConnectionsNumber()]]></Code>
+						<Code><![CDATA[time() < 1 || nb == null ? 0 : nb.length]]></Code>
 					</ReplicationCode>
 					<EmbeddedIcon>false</EmbeddedIcon>
 					<Z>0</Z>
@@ -7449,9 +7463,9 @@ for (Agent n : getConnections())
 					<EndArrowSize>1</EndArrowSize>
 					<EndArrowStyle>0</EndArrowStyle>
 					<Dx>60</Dx>
-					<DxCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.06)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09))) * (getConnections().get(index).getX() - getX())]]></DxCode>
+					<DxCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.06)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09))) * (nb[index].getX() - getX())]]></DxCode>
 					<Dy>-40</Dy>
-					<DyCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.06)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09))) * (getConnections().get(index).getY() - getY())]]></DyCode>
+					<DyCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.06)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.09))) * (nb[index].getY() - getY())]]></DyCode>
 					<Dz>0</Dz>
 				</Line>
 				<Line>
@@ -7463,11 +7477,11 @@ for (Agent n : getConnections())
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<XCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15)) * (getConnections().get(index).getX() - getX())]]></XCode>
-					<YCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15)) * (getConnections().get(index).getY() - getY())]]></YCode>
+					<XCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15)) * (nb[index].getX() - getX())]]></XCode>
+					<YCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15)) * (nb[index].getY() - getY())]]></YCode>
 					<VisibleCode><![CDATA[time() - signalTime < 10]]></VisibleCode>
 					<ReplicationCode Class="CodeValue">
-						<Code><![CDATA[time() < 1 ? 0 : getConnectionsNumber()]]></Code>
+						<Code><![CDATA[time() < 1 || nb == null ? 0 : nb.length]]></Code>
 					</ReplicationCode>
 					<EmbeddedIcon>false</EmbeddedIcon>
 					<Z>0</Z>
@@ -7482,9 +7496,9 @@ for (Agent n : getConnections())
 					<EndArrowSize>1</EndArrowSize>
 					<EndArrowStyle>0</EndArrowStyle>
 					<Dx>60</Dx>
-					<DxCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.12)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15))) * (getConnections().get(index).getX() - getX())]]></DxCode>
+					<DxCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.12)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15))) * (nb[index].getX() - getX())]]></DxCode>
 					<Dy>-40</Dy>
-					<DyCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.12)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15))) * (getConnections().get(index).getY() - getY())]]></DyCode>
+					<DyCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.12)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.15))) * (nb[index].getY() - getY())]]></DyCode>
 					<Dz>0</Dz>
 				</Line>
 				<Line>
@@ -7496,11 +7510,11 @@ for (Agent n : getConnections())
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>false</ShowLabel>
 					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<XCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03)) * (getConnections().get(index).getX() - getX())]]></XCode>
-					<YCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03)) * (getConnections().get(index).getY() - getY())]]></YCode>
+					<XCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03)) * (nb[index].getX() - getX())]]></XCode>
+					<YCode><![CDATA[Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03)) * (nb[index].getY() - getY())]]></YCode>
 					<VisibleCode><![CDATA[time() - signalTime < 10]]></VisibleCode>
 					<ReplicationCode Class="CodeValue">
-						<Code><![CDATA[time() < 1 ? 0 : getConnectionsNumber()]]></Code>
+						<Code><![CDATA[time() < 1 || nb == null ? 0 : nb.length]]></Code>
 					</ReplicationCode>
 					<EmbeddedIcon>false</EmbeddedIcon>
 					<Z>0</Z>
@@ -7515,9 +7529,9 @@ for (Agent n : getConnections())
 					<EndArrowSize>1</EndArrowSize>
 					<EndArrowStyle>0</EndArrowStyle>
 					<Dx>60</Dx>
-					<DxCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03))) * (getConnections().get(index).getX() - getX())]]></DxCode>
+					<DxCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03))) * (nb[index].getX() - getX())]]></DxCode>
 					<Dy>-40</Dy>
-					<DyCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03))) * (getConnections().get(index).getY() - getY())]]></DyCode>
+					<DyCode><![CDATA[(Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10)) - Math.min(1, Math.max(0, 1.15 * (time() - signalTime) / 10 - 0.03))) * (nb[index].getY() - getY())]]></DyCode>
 					<Dz>0</Dz>
 				</Line>
 				<Rectangle>
