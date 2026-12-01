@@ -23,21 +23,7 @@ $content['Executive summary'] = {
 }
 
 $content['APPENDIX G: Experiment Interfaces (Parameter Variation and Monte Carlo)'] = {
-    Body 'All scenarios were set up in AnyLogic as Parameter Variation experiments with the top-level agent Main. They share the same settings: the run starts on day 369 of the shock file (startDay = 369, 13 June 2024) with initialPrice = 0.3494, lasts 120 trading days (stop time 61 200 minutes), and each configuration is replicated 30 times with the random generator new Random(1000 + getCurrentReplication()), so that the same replication number uses the same random numbers in every configuration. The replications were run one at a time. {T:apGExperiments} summarises every experiment; the experiment Cenario2 is shown below as an example of how they are set up in AnyLogic ({F:apGExample1} to {F:apGExample3}).'
-    Tbl 'Parameter Variation experiments of the scenarios (30 replications per configuration)' @('Experiment', 'scenario', 'Parameters varied (the others at their calibrated values)', 'Config.', 'Runs') @(
-        @('Base', 'base', 'collarSet 0 and 2; no shock (shockOn = false)', '2', '60'),
-        @('Cenario2', 'shock', 'collarSet 0 and 2; shock of -10% (shockOn = true)', '2', '60'),
-        @('Cenario3', 'herd', 'nChartists = 60; herdThreshold 1 to 4; collarSet 0 and 2; shock', '8', '240'),
-        @('Cenario4', 'grid', 'collarSet 0 to 3; haltShort 3 and 10; nChartists 10 to 60 (step 10); shock', '48', '1 440'),
-        @('Limiares (calibrated market)', 'limiares', 'collarSet = 4; customDyn 0.02 to 0.05; customStat 0.06 to 0.12; shock', '16', '480'),
-        @('Limiares (with herding)', 'limiares', 'nChartists = 60; collarSet = 4; customDyn = 0.03; customStat 0.06 to 0.12; shock', '4', '120'),
-        @('Sens_orderLife', 'shock', 'orderLife 17.5 and 52.5; collarSet 0 and 2; shock', '4', '120'),
-        @('sensibilidade_noiseRate', 'shock', 'noiseRate 0.5 and 1.5; collarSet 0 and 2; shock', '4', '120'),
-        @('Sens_nChartists', 'shock', 'nChartists 7 and 20; collarSet 0 and 2; shock', '4', '120'),
-        @('Sens_trendThreshold', 'shock', 'trendThreshold 0.0025 and 0.0075; collarSet 0 and 2; shock', '4', '120'),
-        @('Sens_nNoise', 'shock', 'nNoise 15 and 45; collarSet 0 and 2; shock', '4', '120'),
-        @('Total', '', '', '', '3 000')
-    ) @(3.7, 1.8, 6.9, 1.4, 1.4) 'apGExperiments'
+    Body 'All scenarios were set up in AnyLogic as Parameter Variation experiments with the top-level agent Main and the common settings described in Chapter 7; {T:expOverview} lists the parameters varied in each of them. As an example, the figures below show the experiment Cenario2 as it is set up in AnyLogic ({F:apGExample1} to {F:apGExample3}).'
     $caps = @('parameters of the experiment (fixed values and the range of collarSet)', 'parameters of the experiment (continued)', 'model time, randomness and replications')
     for ($i = 1; $i -le 3; $i++) {
         $f = Join-Path $PSScriptRoot "figures\apG_cenario2_$i.png"

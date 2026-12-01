@@ -7,40 +7,22 @@ $content = @{}
 
 $content['Main agent'] = {
     Body 'The Main agent is the top-level agent of the model. It holds every agent population and the global parameters, so that scenarios can be changed without modifying the model logic, together with three utility functions shared by all agents. The model time unit is the minute, and one trading day corresponds to 510 minutes, the length of the continuous trading session of Euronext Lisbon (08:00-16:30).'
-    Body '{T:mainParams} lists the parameters and variables of the market core. The parameters that define the scenarios and the output files are presented in Chapter 7.'
+    Body '{T:mainParams} lists the main parameters and variables of the market core; the parameters of the investors are presented with each agent type, and Appendix A lists every parameter with its value.'
     Tbl 'Key parameters and variables present in the Main agent' @('Name', 'Type', 'Value', 'Description') @(
-        @('nNoise', 'Parameter (int)', '30', 'Number of noise traders'),
         @('initialPrice', 'Parameter', '0.1464', 'Initial price and fundamental value of the stock (EUR): price of BCP at the start of the calibration period'),
         @('tickSize', 'Parameter', '0.0001', 'Minimum price increment (EUR)'),
         @('haltShort', 'Parameter', '3', 'Duration of a reservation period (min)'),
         @('haltLong', 'Parameter', '10', 'Duration of a repeated static reservation (min)'),
-        @('noiseRate', 'Parameter', '1', 'Orders submitted per minute by each noise trader'),
-        @('noiseSigma', 'Parameter', '0.002', 'Dispersion of the noise traders limit prices around the mid price'),
-        @('orderLife', 'Parameter', '35', 'Mean lifetime of an order that is not executed (min)'),
-        @('maWindow', 'Parameter', '50', 'Memory of the moving average used by trend followers (min)'),
         @('auctionCollar', 'Parameter', '0.06', 'Auction collar: the reopening auction price is limited to this distance from the last price before the reservation'),
-        @('activityPersist', 'Parameter', '0.411', 'Persistence of the daily activity level of the noise traders'),
-        @('activitySigma', 'Parameter', '0.05', 'Standard deviation of the daily change in the activity level'),
-        @('activityNewsJump', 'Parameter', '0.329', 'Increase in the logarithm of the activity level on a day with company news'),
-        @('activitySectorJump', 'Parameter', '0.140', 'Increase in the logarithm of the activity level per 1.65% of sector shock'),
-        @('activityResidJump', 'Parameter', '0.285', 'Increase in the logarithm of the activity level per 1.65% of unidentified information'),
         @('startDay', 'Parameter (int)', '0', 'Day of the shock file at which the run starts (369 = 13 June 2024 in the scenarios); initialPrice must be the close of the previous day'),
         @('realShocks', 'Parameter (boolean)', 'true', 'Replaces the random news by the real information shocks read from shocksFile'),
-        @('shocksFile', 'Parameter (String)', 'choques_reais.csv', 'File with the real daily shocks (sector, news, Portugal) of 2023-2024'),
-        @('useResid', 'Parameter (boolean)', 'true', 'Adds the unidentified daily information, drawn from the real residuals of 2023-2024'),
-        @('residBlock', 'Parameter (int)', '8', 'Length of the blocks of consecutive days in which the residuals are drawn'),
-        @('attPersist', 'Parameter', '0.7', 'Persistence of the daily attention level of the trend followers'),
-        @('attWeight', 'Parameter', '0.6', 'Increase in the logarithm of the attention level after a day with a large price move'),
-        @('useAttChart', 'Parameter (boolean)', 'false', 'Multiplies the decision rate of the trend followers by the attention level (used in round 8b, switched off in the final model)'),
-        @('useAttNoise', 'Parameter (boolean)', 'false', 'Multiplies the price dispersion of the noise traders by the attention level (tested in the calibration, not used)'),
         @('tradeDuringHalt', 'Parameter (boolean)', 'true', 'Fundamentalists and trend followers keep submitting orders during a reservation period'),
         @('runTests', 'Parameter (boolean)', 'false', 'Runs the order book tests at start-up'),
         @('fundamentalValue', 'Variable', 'initialPrice', 'Fundamental value of the stock, changed by news'),
         @('dynamicThreshold', 'Variable', '0.03', 'Dynamic collar, relative to the last traded price'),
         @('staticThreshold', 'Variable', '0.08', 'Static collar, relative to the reference price'),
         @('collarsActive', 'Variable (boolean)', 'true', 'Switches the volatility interruptions on or off'),
-        @('activity', 'Variable', '1', 'Activity level of the day; multiplies the order sizes of the noise traders'),
-        @('attention', 'Variable', '1', 'Attention level of the trend followers (not updated in the final model)')
+        @('activity', 'Variable', '1', 'Activity level of the day; multiplies the order sizes of the noise traders')
     ) @(3.2, 3.2, 2.3, 7.3) 'mainParams'
     Tbl 'Key functions present in the Main agent' @('Function', 'Description') @(
         @('roundTick(p)', 'Rounds a price to the tick size'),
