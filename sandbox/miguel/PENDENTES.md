@@ -31,7 +31,7 @@ Coisas do modelo que ficaram "provisórias" e que tenho de mudar mais tarde. Ris
 - [x] Escritas: 1 Introduction, 2 Problem Description, 4.1 Modelling Approach (26/10).
 
 ## Sempre que entrar um agente novo (semanas 2–3)
-Integrados a 27/10: Fundamentalist e Chartist (João), com a rede dos chartists no On startup. NewsAgent e MarketMaker (Matilde) e experiências Cenario1/2/4 (Margarida) também integrados a 27/10. Cenario3 (Margarida) integrado a 11/11. Falta: dashboard e ecrã inicial (Matilde).
+Integrados a 27/10: Fundamentalist e Chartist (João), com a rede dos chartists no On startup. NewsAgent e MarketMaker (Matilde) e experiências Cenario1/2/4 (Margarida) também integrados a 27/10. Cenario3 (Margarida) integrado a 11/11. Ecrã inicial e dashboard (Matilde) e as 13 experiências finais (Margarida, com o `label` completo) integrados a 01/12 no `model/Euronext_Main`; testes do livro 11 PASS, Cenario2 corre sem erros.
 
 Tirar as `//` da linha desse agente em:
 - [ ] **`onFill`** (Main): Fundamentalist · Chartist · MarketMaker
