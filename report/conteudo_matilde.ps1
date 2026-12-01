@@ -27,24 +27,14 @@ $content['Market Maker agent type'] = {
 
 $content['Initial Setup Page'] = {
     Body 'The Initial Setup Page is the first screen shown when the model is opened ({F:uiSetup}). It lets a user who is not familiar with AnyLogic choose the main inputs of a run without opening the model: the population of investors, the volatility collars and the news shock. It was built in the Simulation experiment, because before a run starts the Main agent does not exist yet: each control is linked to a variable of the experiment, and the parameters section of the experiment passes these variables to the parameters of Main when the run starts. The button Start simulation creates Main with the chosen values, starts the run and switches the window to the dashboard.'
-    FigIf 'ui_setup.png' 'Initial Setup Page of the simulator, with the default values' 15.0 'uiSetup'
-    Body 'Only the inputs that answer the research questions are shown ({T:uiControls}): the number of trend followers (research question 1), the collar thresholds and the duration of the reservations (research questions 2 and 3), and the size of the shock. The other parameters keep their calibrated values. All the experiments of Chapter 7 can still be run from the Parameter Variation experiments, which do not use this page.'
-    Tbl 'Controls of the Initial Setup Page' @('Section', 'Control', 'Parameter of Main', 'Options', 'Default') @(
-        @('Investors', 'Slider', 'nFundamentalists', '0 to 100', '40'),
-        @('Investors', 'Slider', 'nChartists (trend followers)', '0 to 100', '13'),
-        @('Investors', 'Slider', 'nNoise', '0 to 100', '30'),
-        @('Volatility collars', 'Radio buttons', 'collarSet', 'No collars; 2% / 5%; 3% / 8% (current); 5% / 10%', '3% / 8%'),
-        @('Reservation length', 'Edit box', 'haltShort', '1 to 60 min', '3'),
-        @('Reservation length', 'Edit box', 'haltLong', '1 to 60 min', '10'),
-        @('Shock', 'Check box', 'shockOn', 'On / off', 'On'),
-        @('Shock', 'Slider (enabled only if the shock is on)', 'shockSize', '-30% to 0', '-10%')
-    ) @(3.0, 3.6, 3.6, 4.2, 1.6) 'uiControls'
+    Body 'Only the inputs that answer the research questions are shown: the number of trend followers (research question 1), the collar thresholds and the duration of the reservations (research questions 2 and 3), and the size of the shock. The sliders of the investors go from 0 to 100, the reservation durations from 1 to 60 minutes and the shock from -30% to 0 (the shock slider is enabled only when the shock is on); the default values are those of the calibrated model. The other parameters keep their calibrated values. All the experiments of Chapter 7 can still be run from the Parameter Variation experiments, which do not use this page.'
     Body 'The other inputs of a run are fixed in the experiment so that every run from this page starts from the same market as the scenarios of Chapter 7: startDay = 369 (the run starts on 13 June 2024 and the shock of minute 30 600 falls on 5 September 2024), initialPrice = 0.3494 EUR (the close of BCP on the previous day), a run length of 61 200 minutes (120 trading days) and scenario = "ecra", which identifies these runs in the output files.'
+    FigIf 'ui_setup.png' 'Initial Setup Page of the simulator, with the default values' 15.0 'uiSetup'
 }
 
 $content['Dashboard'] = {
     Body 'The dashboard is the presentation of the Main agent and is shown while the model runs ({F:uiDash}). It was designed so that the professors and any user can follow, in one screen, the chain that the project studies: a news shock changes the fundamental value, the trend followers amplify the fall, the price reaches a collar, and a reservation stops continuous trading. It follows the indicators defined for the scenarios (Chapter 7), with one exception: traded volume is not shown, because it did not differ significantly between configurations (Chapter 8), and the time in reservation, the main cost of the collars, is shown instead.'
-    FigIf 'ui_dashboard.png' 'Dashboard of the simulator during a run in the calibrated market' 15.0 'uiDash'
+    FigIf 'ui_dashboard.png' 'Dashboard of the simulator during a run in the calibrated market' 13.0 'uiDash'
     Tbl 'Elements of the dashboard' @('Element', 'Source in the model', 'What it shows') @(
         @('Day', 'time() / 510', 'Trading day of the run, so that the user knows when the shock arrives'),
         @('Market', 'stock.halted', 'Continuous or Reservation (in red during a reservation)'),
