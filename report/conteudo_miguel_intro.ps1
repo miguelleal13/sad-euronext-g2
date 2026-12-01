@@ -12,7 +12,7 @@ $content['Context and Motivation'] = {
 }
 
 $content["Simulation's Objectives"] = {
-    Body 'The objective of this project is to build in AnyLogic an artificial market inspired by Euronext Lisbon, calibrated on the share of Banco Comercial Portugues (BCP), and to use it to understand how a fall propagates and to evaluate the effect of the volatility interruptions. The goal is not to predict prices nor to give investment advice. More specifically, the model aims to:'
+    Body 'The objective of this project is to build in AnyLogic an artificial market inspired by Euronext Lisbon, calibrated on the share of Banco Comercial Português (BCP), and to use it to understand how a fall propagates and to evaluate the effect of the volatility interruptions. The goal is not to predict prices nor to give investment advice. More specifically, the model aims to:'
     Bullets @(
         'reproduce the main statistical properties (stylised facts) of the BCP share in 2023-2024, driven by the real information that reached the market, and check them out of sample in other periods;',
         'represent the order book as a queueing system with price-time priority, together with the Euronext collars, reservation periods and reopening auctions;',
@@ -24,17 +24,17 @@ $content["Simulation's Objectives"] = {
 }
 
 $content['Report Structure'] = {
-    Body 'Chapter 2 describes the problem: the Lisbon market, the mechanisms through which a fall propagates and the Euronext volatility interruptions, and states the research questions. Chapter 3 presents the data, the stylised facts the model must reproduce and the key assumptions. Chapter 4 describes the model and its implementation in AnyLogic, agent type by agent type, and Chapter 5 presents the simulation interface.'
-    Body 'Chapter 6 covers the verification, calibration and validation of the model. Chapter 7 describes the experiments and scenarios and Chapter 8 presents their results, which are discussed in Chapter 9. Finally, Chapter 10 summarises the conclusions, the limitations of the model and possible directions for future work.'
+    Body 'Chapter 2 describes the problem: the Lisbon market, the mechanisms through which a fall propagates and the Euronext volatility interruptions and states the research questions. Chapter 3 presents the data, the stylised facts the model must reproduce and the key assumptions. Chapter 4 describes the model and its implementation in AnyLogic, agent type by agent type, and Chapter 5 presents the simulation interface.'
+    Body 'Chapter 6 covers the verification, calibration and validation of the model. Chapter 7 describes the experiments and scenarios, and Chapter 8 presents their results, which are discussed in Chapter 9. Finally, Chapter 10 summarises the conclusions, the limitations of the model and possible directions for future work.'
 }
 
 $content['Problem Description'] = {
-    Body 'This chapter describes the market under study, the mechanisms through which a fall propagates and the volatility interruption rules whose effect the model evaluates. It ends with the problem statement and the research questions.'
+    Body 'This chapter describes the market under study, the mechanisms through which a fall propagates, and the volatility interruption rules whose effect the model evaluates. It ends with the problem statement and the research questions.'
 }
 
 $content['Euronext Lisbon and the PSI'] = {
     Body 'Euronext Lisbon is part of the Euronext group, which operates the stock exchanges of several European countries under common trading rules. Its main index, the PSI, includes 16 companies and is dominated by a few large stocks and sectors, so a fall in one of them weighs heavily on the whole market.'
-    Body 'The model focuses on a single stock, BCP, one of the most traded and most volatile constituents of the PSI. Its high trading activity provides enough data to calibrate the model, its volatility produces real interruption episodes, and, being a bank, it links the study to the BES resolution of 2014, which inspires the shock scenario.'
+    Body 'The model focuses on a single stock, BCP, one of the most traded and most volatile constituents of the PSI. Its high trading activity provides enough data to calibrate the model, its volatility produces real interruption episodes, and being a bank, it links the study to the BES resolution of 2014, which inspires the shock scenario.'
 }
 
 $content['How a Market Fall Propagates'] = {
@@ -64,7 +64,7 @@ $content['Problem Statement and Research Questions'] = {
 }
 
 $content['Modelling Approach'] = {
-    Body 'The model is an agent-based simulation built in AnyLogic, with a discrete-event core: the order book is a queueing system in which orders arrive, wait, are executed or abandon the queue. Following the feedback on the proposal, the order book was implemented in Java inside the Stock agent type, instead of with Process Modeling Library blocks; orders are plain Java objects rather than agents, which also keeps the model within the limits of AnyLogic PLE. The time unit is the minute and one trading day lasts 510 minutes.'
+    Body 'The model is an agent-based simulation built in AnyLogic, with a discrete-event core: the order book is a queueing system in which orders arrive, wait, are executed or abandon the queue. Following the feedback on the proposal, the order book was implemented in Java inside the Stock agent type, instead of with Process Modelling Library blocks; orders are plain Java objects rather than agents, which also keeps the model within the limits of AnyLogic PLE. The time unit is the minute and one trading day lasts 510 minutes.'
     Body 'The model contains the following agent types:'
     Bullets @(
         'Stock: the BCP share, its order book, the volatility interruptions and the reopening auction;',
