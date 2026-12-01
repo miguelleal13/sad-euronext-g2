@@ -164,3 +164,19 @@ $content['APPENDIX C: Order Book Test Output'] = {
         @('t = 3.01 min REOPEN', 'The reservation lasts 3 minutes and ends with the reopening auction')
     ) @(6.4, 9.6) 'apTestOutput'
 }
+
+$content['APPENDIX F: Results Excel File'] = {
+    Body 'The results of the report were computed by the Python scripts of the project from the output files of the model (Section 5.3) and saved as Excel files in the folder data/processed of the project repository. {T:apFiles} lists the files used in the report, what each contains and the section in which it is used. The main file of the scenarios is resultados_cenarios.xlsx, which compares every configuration with the same market without collars.'
+    Tbl 'Excel files with the results of the project (folder data/processed)' @('File', 'Contents', 'Used in') @(
+        @('resultados_cenarios.xlsx', 'Every scenario configuration against the same market without collars: differences of the continuous indicators with 95% confidence intervals and Welch tests (sheet continuos), and number of crashes with Wilson intervals (sheet crash)', 'Chapter 8'),
+        @('kpis_choque_<experiment>.xlsx', 'One file per experiment (Base, Cenario2 to Cenario4, Limiares and the five sensitivity experiments): indicators of every run (sheet runs) and mean and 95% confidence interval per configuration (sheet resumo)', 'Chapters 7 and 8'),
+        @('multicriterio.xlsx', 'Multi-criteria ranking of the collar configurations with the rule fixed before the runs (sheet fixada) and without the half-recovery time (sheet variante_sem_recuperacao)', 'Sections 8.4 and 8.5'),
+        @('recomendacao.xlsx', 'Fall avoided, time in reservation and volume of each collar set against no collars, by number of trend followers and reservation duration', 'Sections 8.4 and 10.1'),
+        @('calibracao_log.xlsx', 'Statistics of every calibration round against the stylised facts of BCP', 'Section 6.3, Appendix D'),
+        @('anova.xlsx, triagem.xlsx', 'Fractional factorial design (ANOVA) and screening of the unobservable parameters: runs and main effects on each stylised fact', 'Section 6.3'),
+        @('intervalos_factos_<period>.xlsx', 'Block-bootstrap 95% intervals of the stylised facts of BCP in 2023-2024, 2025-2026 and 2020-2021', 'Sections 6.3 and 6.4'),
+        @('teste_2025_2026.xlsx, teste2020_2020_2021.xlsx', 'Stylised facts of the model in the out-of-sample tests against BCP', 'Section 6.4'),
+        @('verificacao_minuto.xlsx', 'One-minute statistics of BCP and of the model (baseline)', 'Section 6.3'),
+        @('residuos_anuais.xlsx', 'Size of the unidentified daily movements of BCP by year, 2010-2026', 'Section 3.3')
+    ) @(5.4, 8.2, 2.4) 'apFiles'
+}
