@@ -85,7 +85,7 @@ $content['References'] = {
         'Cutler, D. M., Poterba, J. M., & Summers, L. H. (1989). What moves stock prices? Journal of Portfolio Management, 15(3), 4-12.',
         'ESMA (2020). Market impacts of circuit breakers: Evidence from EU trading venues. ESMA Economic Report.',
         'Euronext (2021). Trading Manual for the Euronext cash markets, version of 5 July 2021.',
-        'Euronext. Trading safeguards. Euronext Rule Book and trading procedures.',
+        'Euronext (n.d.). Trading safeguards. Euronext Rule Book and trading procedures.',
         'French, K. R., & Roll, R. (1986). Stock return variances: The arrival of information and the reaction of traders. Journal of Financial Economics, 17(1), 5-26.',
         'Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. The Annals of Statistics, 17(3), 1217-1241.',
         'Lux, T., & Marchesi, M. (1999). Scaling and criticality in a stochastic multi-agent model of a financial market. Nature, 397, 498-500.',
