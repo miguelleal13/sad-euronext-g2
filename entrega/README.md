@@ -19,7 +19,7 @@ Agent-based model, built in AnyLogic, of the volatility interruptions (circuit b
 2. Open `model/Euronext_Main/Euronext_Main.alp` in AnyLogic 8.9 (the Personal Learning Edition is enough).
 3. Run the `Simulation` experiment to see the dashboard and the investor network.
 
-The experiments of the report are the Parameter Variation experiments `Base`, `Cenario2`, `Cenario3`, `Cenario4`, `Limiares` and `Sens_orderLife`. The other sensitivity experiments were run from `Sens_orderLife` by changing the parameter that varies, as shown in the sensitivity table of the report. `Teste` and `Teste2020` are the out-of-sample tests (Section 6.4).
+The experiments of the report are the Parameter Variation experiments `Base`, `Cenario2`, `Cenario3`, `Cenario4`, `Limiares` and `Sens_orderLife`. The other sensitivity experiments were run from `Sens_orderLife` by changing the parameter that varies, as shown in the sensitivity table of the report. `Teste` and `Teste2020` are the out-of-sample tests (Section 6.4). `Cenario1` was a preliminary experiment and is not used in the report.
 
 Before running a new experiment, empty or move the files in `output/`, because the model appends to them.
 
