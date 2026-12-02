@@ -424,16 +424,24 @@ try {
         $para.TabStops.Add($textWidth / 2, 1) | Out-Null
         $para.TabStops.Add($textWidth, 2) | Out-Null
     }
+    # Every numbered page: footer text in the centre and page number on the right.
+    function FooterLine($footer) {
+        $r = $footer.Range
+        $r.Text = "`t$footerCentre`t#"
+        $r.Font.Name = $font; $r.Font.Size = 10
+        SetTabs $r.ParagraphFormat
+        $r = $footer.Range
+        $pos = $r.Start + $r.Text.LastIndexOf('#')
+        $ph = $r.Duplicate; $ph.SetRange($pos, $pos + 1)
+        $doc.Fields.Add($ph, 33) | Out-Null
+    }
     $s1 = $doc.Sections.Item(1)
     for ($i = 1; $i -le $doc.Sections.Count; $i++) { $doc.Sections.Item($i).PageSetup.DifferentFirstPageHeaderFooter = -1 }
     $f1 = $s1.Footers.Item(1)
     $f1.PageNumbers.NumberStyle = 2
     $f1.PageNumbers.RestartNumberingAtSection = $true
     $f1.PageNumbers.StartingNumber = 1
-    $f1.Range.Text = ''
-    $doc.Fields.Add($f1.Range, 33) | Out-Null
-    $f1.Range.ParagraphFormat.Alignment = 1
-    $f1.Range.Font.Name = $font; $f1.Range.Font.Size = 10
+    FooterLine $f1
     $s1.Footers.Item(2).Range.Text = ''
     $s1.Headers.Item(1).Range.Text = ''
     $s1.Headers.Item(2).Range.Text = ''
@@ -450,22 +458,10 @@ try {
     SetTabs $hd.ParagraphFormat
     $b = $hd.ParagraphFormat.Borders.Item(-3); $b.LineStyle = 1; $b.LineWidth = 4
 
-    $ft = $s2.Footers.Item(1).Range
-    $ft.Text = "`t$footerCentre`t#"
-    $ft.Font.Name = $font; $ft.Font.Size = 10
-    SetTabs $ft.ParagraphFormat
-    $fr = $s2.Footers.Item(1).Range
-    $pos = $fr.Start + $fr.Text.LastIndexOf('#')
-    $ph = $fr.Duplicate; $ph.SetRange($pos, $pos + 1)
-    $doc.Fields.Add($ph, 33) | Out-Null
+    FooterLine $s2.Footers.Item(1)
 
     $s2.Headers.Item(2).Range.Text = ''
-    $ff = $s2.Footers.Item(2).Range
-    $ff.Text = ''
-    $doc.Fields.Add($ff, 33) | Out-Null
-    $ff = $s2.Footers.Item(2).Range
-    $ff.ParagraphFormat.Alignment = 1
-    $ff.Font.Name = $font; $ff.Font.Size = 10
+    FooterLine $s2.Footers.Item(2)
 
     for ($i = $frontSections + 2; $i -le $doc.Sections.Count; $i++) {
         $s = $doc.Sections.Item($i)
