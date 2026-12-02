@@ -162,7 +162,7 @@ $referencesJoao = @('Chiarella, C., & Iori, G. (2002). A simulation analysis of 
 
 $content['Trend Follower agent type and Herding'] = {
     Body 'Trend followers (chartists) ignore the value of the share and trade on the recent direction of the price. They buy when the price is above its moving average and sell when it is below. When they sell, they warn their neighbours in a social network, and an agent that receives enough warnings panics and sells a large quantity below the market. Trend following and herding amplify price movements, which is what drives the price towards the collars.'
-    Body 'Like the fundamentalists, trend followers have no budget constraint in the calibrated model (Section 6.3). Each trend follower compares the last traded price with the moving average ma of the Stock agent, which is updated every minute with a memory of maWindow minutes. {T:chartParams} lists the parameters, variables, functions and events of this agent type.'
+    Body 'Like the fundamentalists, trend followers have no budget constraint in the calibrated model (Section 6.3). Each trend follower compares the last traded price with the moving average of the price (the variable ma of the Stock agent), which is updated every minute with a memory of maWindow minutes. {T:chartParams} lists the parameters, variables, functions and events of this agent type.'
     Tbl 'Key parameters, variables, functions and events of the Trend Follower agent type' @('Name', 'Type', 'Value', 'Description') @(
         @('nChartists', 'Parameter (Main, int)', '13', 'Number of trend followers (30 before calibration)'),
         @('chartRate', 'Parameter (Main)', '0.2', 'Decisions per minute of each trend follower (one every 5 min on average)'),
