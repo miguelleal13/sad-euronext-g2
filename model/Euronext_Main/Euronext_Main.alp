@@ -18,9 +18,22 @@
 		<ActiveObjectClass>
 			<Id>1792673663013</Id>
 			<Name><![CDATA[Main]]></Name>
-			<StartupCode><![CDATA[try {
+			<StartupCode><![CDATA[// Procura a pasta data/processed a subir a partir da pasta onde o modelo corre,
+// para o modelo arrancar onde quer que o repositorio (ou o zip extraido) esteja.
+java.nio.file.Path dataDirFound = null;
+java.nio.file.Path dataDirTry = java.nio.file.Paths.get("").toAbsolutePath();
+for (int up = 0; up < 8 && dataDirTry != null && dataDirFound == null; up++, dataDirTry = dataDirTry.getParent()) {
+    if (java.nio.file.Files.exists(dataDirTry.resolve("data").resolve("processed").resolve(shocksFile)))
+        dataDirFound = dataDirTry.resolve("data").resolve("processed");
+    else if (java.nio.file.Files.exists(dataDirTry.resolve(shocksFile)))
+        dataDirFound = dataDirTry;
+}
+if (dataDirFound == null)
+    error("Nao encontrei data/processed/" + shocksFile + " a partir de " + java.nio.file.Paths.get("").toAbsolutePath()
+        + ". Extraia o zip inteiro e abra o .alp na pasta model/Euronext_Main.");
+try {
     java.util.List<String> L = java.nio.file.Files.readAllLines(
-	java.nio.file.Paths.get("../../data/processed/" + shocksFile));
+	dataDirFound.resolve(shocksFile));
     int n = L.size() - 1;
     shockSector = new double[n];
     shockNews = new double[n];
@@ -36,7 +49,7 @@
     }
 
     java.util.List<String> R = java.nio.file.Files.readAllLines(
-        java.nio.file.Paths.get("../../data/processed/residuos_reais.csv"));
+        dataDirFound.resolve("residuos_reais.csv"));
     resid = new double[R.size() - 1];
     double sr = 0;
     for (int i = 1; i < R.size(); i++) { 
