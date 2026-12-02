@@ -25,7 +25,7 @@ $content['Baseline Scenario'] = {
         @('Sensitivity (5 experiments)', 'shock', 'one parameter at -50% and +50%; collarSet 0 and 2', '4 each', '600'),
         @('Total', '', '', '100', '3 000')
     ) @(3.4, 2.0, 6.6, 2.2, 1.6) 'expOverview'
-    Body 'The baseline (experiment Base, scenario = "base") runs the same 120 days with shockOn = false, so that no large shock is applied, without collars (collarSet = 0) and with the current collars (collarSet = 2), giving 2 configurations and 60 runs. It describes an ordinary trading period of the model in the same window and has two uses. First, it is the reference for the shock scenarios: its indicators are measured at the same instant as in the shock scenarios (minute 30 600, the start of day 60), as if the shock had happened, so that any difference can be attributed to the shock and to the reaction of the agents. Second, its one-minute prices are the model data of the one-minute comparison with BCP (Section 6.3).'
+    Body 'The baseline (experiment Base, scenario = "base") runs the same 120 days with shockOn = false, so that no large shock is applied, without collars (collarSet = 0) and with the current collars (collarSet = 2), giving 2 configurations and 60 runs. It describes an ordinary trading period of the model in the same window and has two uses. First, it is the reference for the shock scenarios: its indicators are measured at the same instant as in the shock scenarios, as if the shock had happened, so that any difference can be attributed to the shock and to the reaction of the agents. Second, its one-minute prices are the model data of the one-minute comparison with BCP (Section 6.3).'
 }
 
 $content['Large Shock with and without Collars'] = {
