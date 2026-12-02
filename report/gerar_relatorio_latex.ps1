@@ -7,6 +7,11 @@ $ErrorActionPreference = 'Stop'
 
 $font = 'LM Roman 10'
 $mono = 'Courier New'
+
+# Latin Modern is installed per user; register it for this session so that Word finds it.
+Add-Type -Namespace W -Name F -MemberDefinition '[DllImport("gdi32.dll", CharSet=CharSet.Unicode)] public static extern int AddFontResourceW(string f); [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr w, IntPtr l, uint f, uint t, out IntPtr r);'
+Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Windows\Fonts" -Filter 'lmroman10-*.otf' -ErrorAction SilentlyContinue | ForEach-Object { [void][W.F]::AddFontResourceW($_.FullName) }
+$fontMsg = [IntPtr]::Zero; [void][W.F]::SendMessageTimeout([IntPtr]0xffff, 0x1D, [IntPtr]::Zero, [IntPtr]::Zero, 2, 2000, [ref]$fontMsg)
 $headerLeft = 'Decision Support Systems'
 $headerRight = '2026/2027'
 $footerCentre = 'Euronext Lisbon Simulator - Group 2'
@@ -243,7 +248,7 @@ try {
         }
         $t.Range.ParagraphFormat.Hyphenation = $false
         $chars = 0; foreach ($row in $rows) { foreach ($c0 in $row) { $chars += ([string]$c0).Length } }
-        if ($nr -le 16 -and $chars -le 1400) {
+        if ($nr -le 8 -and $chars -le 800) {
             $t.Range.ParagraphFormat.KeepWithNext = -1
             $t.Rows.Item($nr).Range.ParagraphFormat.KeepWithNext = 0
         } else {
@@ -488,7 +493,8 @@ try {
     }
     $doc.SaveAs2($OutPath, 16)
     $pdf = [System.IO.Path]::ChangeExtension($OutPath, '.pdf')
-    $doc.SaveAs2($pdf, 17)
+    # Tagged PDF (DocStructureTags) with heading bookmarks: keeps the reading order, so text copies correctly.
+    $doc.ExportAsFixedFormat($pdf, 17, $false, 0, 0, 1, 1, 0, $true, $true, 1, $true, $true, $false)
     $doc.Close($false)
     "OK $OutPath"
 }
