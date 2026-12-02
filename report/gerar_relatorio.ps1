@@ -250,7 +250,7 @@ try {
                    'APPENDIX D: Calibration Log',
                    'APPENDIX E: Assumptions Register',
                    'APPENDIX F: Results Excel File',
-                   'APPENDIX G: Experiment Interfaces (Parameter Variation and Monte Carlo)') { Unnumbered $a }
+                   'APPENDIX G: Experiment Interfaces') { Unnumbered $a }
 
     # ---------------- Page numbers in the footer ----------------
     $footer = $doc.Sections.Item(1).Footers.Item(1)

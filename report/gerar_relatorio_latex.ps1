@@ -416,7 +416,7 @@ try {
                    'APPENDIX D: Calibration Log',
                    'APPENDIX E: Assumptions Register',
                    'APPENDIX F: Results Excel File',
-                   'APPENDIX G: Experiment Interfaces (Parameter Variation and Monte Carlo)') { Appendix $a }
+                   'APPENDIX G: Experiment Interfaces') { Appendix $a }
 
     # ---------------- Headers and footers ----------------
     function SetTabs($para) {

@@ -22,7 +22,7 @@ $content['Executive summary'] = {
     $kw = $sel.Paragraphs.Item(1).Previous(1).Range; $kw.SetRange($kw.Start, $kw.Start + 9); $kw.Font.Bold = 1; $kw.ParagraphFormat.SpaceBefore = 12; $kw.ParagraphFormat.FirstLineIndent = 0
 }
 
-$content['APPENDIX G: Experiment Interfaces (Parameter Variation and Monte Carlo)'] = {
+$content['APPENDIX G: Experiment Interfaces'] = {
     Body 'All scenarios were set up in AnyLogic as Parameter Variation experiments with the top-level agent Main and the common settings described in Chapter 7; {T:expOverview} lists the parameters varied in each of them. As an example, the figures below show the experiment Cenario2 as it is set up in AnyLogic ({F:apGExample1} to {F:apGExample3}).'
     $caps = @('parameters of the experiment (fixed values and the range of collarSet)', 'parameters of the experiment (continued)', 'model time, randomness and replications')
     for ($i = 1; $i -le 3; $i++) {

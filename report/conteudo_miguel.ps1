@@ -81,15 +81,10 @@ $content['Volatility Interruptions and Reopening Auction'] = {
 
 $content['Noise Trader agent type'] = {
     Body 'Noise traders represent uninformed participants and provide the baseline trading volume and liquidity of the market. They have no statechart: each noise trader submits orders at random instants, according to a Poisson process with rate noiseRate per minute. Each order is a buy or a sell with equal probability, has a limit price drawn from a normal distribution centred on the mid price with relative standard deviation noiseSigma, and a quantity drawn uniformly between 100 and 1000 shares and multiplied by the activity level of the day (variable activity of the Main agent). At the start of every trading day the event activityEvent updates the logarithm of this level as a first-order autoregressive process (persistence activityPersist, standard deviation activitySigma) and raises it on days with company news (activityNewsJump) and in proportion to the size of the sector shock and of the unidentified information of the day (activitySectorJump and activityResidJump), so that trading volume is persistent from one day to the next and higher on days with information. This mechanism was added during the calibration (Section 6.3). Noise traders keep submitting orders during reservation periods, and so do fundamentalists and trend followers in the calibrated model (parameter tradeDuringHalt); these orders wait in the pending queue and take part in the reopening auction, as in the real market.'
-    Tbl 'Key variables and events present in the Noise Trader agent type' @('Name', 'Type', 'Description') @(
-        @('cash', 'Variable (double)', 'Available cash; set to a very large value so that noise traders are never constrained'),
-        @('position', 'Variable (int)', 'Number of shares held (may become negative)'),
-        @('trade', 'Event (rate noiseRate)', 'Submits a random buy or sell order around the mid price')
-    ) @(3.0, 4.2, 8.8)
 }
 
 $content['Order Book Tests'] = {
-    Body 'Before any trading agent was added, the order book was verified with six scripted tests (function testBook), run with no agents in the model. Each test submits known orders and checks that the resulting state of the book is the expected one. The tests are run again after every change to the Stock agent type. {T:tests} describes them and {F:tests} shows the output of the last run, in which all checks passed.'
+    Body 'Before any trading agent was added, the order book was verified with six scripted tests (function testBook), run with no agents in the model. Each test submits known orders and checks that the resulting state of the book is the expected one. The tests are run again after every change to the Stock agent type. {T:tests} describes them; all checks passed in the last run, whose console output is reproduced in Appendix C.'
     Tbl 'Order book tests' @('#', 'Situation', 'Expected behaviour', 'Result') @(
         @('1', 'Buy 100 at 0.50 and sell 100 at 0.51', 'No trade, since the prices do not cross; spread of 0.01', 'Pass'),
         @('2', 'Sell 40 at 0.50', '40 shares traded at 0.50, the price of the resting bid; 60 shares remain on the bid', 'Pass'),
@@ -98,7 +93,6 @@ $content['Order Book Tests'] = {
         @('5', 'Sell at 0.40 against the bid at 0.50, with collars active', 'The trade (-3.8% from the last price) is blocked and a reservation starts: HALT at t = 0 and REOPEN at t = 3.01 min', 'Pass'),
         @('6', 'Cancel all orders', 'The order book is empty', 'Pass')
     ) @(0.8, 4.7, 8.8, 1.7) 'tests'
-    Fig (Join-Path $figDir 'order_book_tests.png') 'Output of the order book tests' 9.0 'tests'
 }
 
 $content['APPENDIX A: Model Parameters and Initial Configuration'] = {

@@ -56,7 +56,7 @@ $content['Sensitivity Analysis'] = {
     Body 'The number of trend followers is an integer, so its values at -50% and +50% were rounded to 7 and 20.'
 }
 
-$content['APPENDIX G: Experiment Interfaces (Parameter Variation and Monte Carlo)'] = {
+$content['APPENDIX G: Experiment Interfaces'] = {
     Body 'The figures below show the Parameter Variation experiments of the scenarios in AnyLogic: the table of parameters (fixed values and ranges), the model time, the replications and the random number generator. The design of each experiment is described in Chapter 7.'
     $shots = @(
         @('apG_base', 'Parameter Variation experiment Base (baseline)'),
