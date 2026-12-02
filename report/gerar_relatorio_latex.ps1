@@ -424,7 +424,7 @@ try {
         $para.TabStops.Add($textWidth / 2, 1) | Out-Null
         $para.TabStops.Add($textWidth, 2) | Out-Null
     }
-    # Every numbered page: footer text in the centre and page number on the right.
+    # Every page of the body (arabic numbers): footer text in the centre and page number on the right.
     function FooterLine($footer) {
         $r = $footer.Range
         $r.Text = "`t$footerCentre`t#"
@@ -441,7 +441,10 @@ try {
     $f1.PageNumbers.NumberStyle = 2
     $f1.PageNumbers.RestartNumberingAtSection = $true
     $f1.PageNumbers.StartingNumber = 1
-    FooterLine $f1
+    $f1.Range.Text = ''
+    $doc.Fields.Add($f1.Range, 33) | Out-Null
+    $f1.Range.ParagraphFormat.Alignment = 1
+    $f1.Range.Font.Name = $font; $f1.Range.Font.Size = 10
     $s1.Footers.Item(2).Range.Text = ''
     $s1.Headers.Item(1).Range.Text = ''
     $s1.Headers.Item(2).Range.Text = ''
