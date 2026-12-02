@@ -186,9 +186,10 @@ try {
     function TypeRich([string]$txt) {
         foreach ($q in [regex]::Split((Typo $txt), $idRegex)) {
             if ($q -match "^$idRegex$") {
-                $sel.Font.Name = $mono; $sel.Font.Size = [single]10
+                # Code names are never hyphenated: Word does not hyphenate text without a proofing language.
+                $sel.Font.Name = $mono; $sel.Font.Size = [single]10; $sel.LanguageID = 1024; $sel.NoProofing = $true
                 $sel.TypeText($q)
-                $sel.Font.Name = $font; $sel.Font.Size = [single]11
+                $sel.Font.Name = $font; $sel.Font.Size = [single]11; $sel.LanguageID = 2057; $sel.NoProofing = $false
             } elseif ($q) { $sel.TypeText($q) }
         }
     }
